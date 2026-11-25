@@ -9,7 +9,7 @@ Future<void> showProductModal(BuildContext context) async {
   final height = MediaQuery.sizeOf(context).height;
 
   final productController = context.read<ProductListController>();
-  final productFuture = productController.getProducts();
+  final productFuture = productController.getAllProducts();
 
   Map<int, int> selectedQuantitiesInModal = <int, int>{};
 

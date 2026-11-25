@@ -1,6 +1,6 @@
 enum ProductFailure {
   saveFailed,
-  eanAlreadyRegistered,
+  barcodeAlreadyRegistered,
   productNotFound,
 }
 

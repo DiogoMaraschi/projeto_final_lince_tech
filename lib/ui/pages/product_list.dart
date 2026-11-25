@@ -15,7 +15,7 @@ class ProductListPage extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => ProductListController(
         getProductsUsecase: injection.getAllProductsUsecase,
-      )..getProducts(),
+      )..getAllProducts(),
       child: const _ProductListPage(),
     );
   }
@@ -30,7 +30,23 @@ class _ProductListPage extends StatelessWidget {
       builder: (context, state, child) {
         final l10n = AppLocalizations.of(context)!;
         return Scaffold(
-          body: state.products.isEmpty
+          body: state.isLoading
+              ? Center(child: CircularProgressIndicator())
+              : state.error != null
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l10n.productsLoadFailed),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: () => state.getAllProducts(),
+                        child: Text(l10n.tryAgain),
+                      ),
+                    ],
+                  ),
+                )
+              : state.products.isEmpty
               ? Center(child: Text(l10n.productListEmpty))
               : ListView.builder(
                   padding: const EdgeInsets.all(16),
@@ -49,7 +65,7 @@ class _ProductListPage extends StatelessWidget {
                         );
                         if (!context.mounted) return;
 
-                        await state.getProducts();
+                        await state.getAllProducts();
                       },
                     );
                   },
@@ -63,7 +79,7 @@ class _ProductListPage extends StatelessWidget {
               );
               if (!context.mounted) return;
 
-              await state.getProducts();
+              await state.getAllProducts();
             },
             backgroundColor: const Color(0xFF4F46E5),
             foregroundColor: Colors.white,

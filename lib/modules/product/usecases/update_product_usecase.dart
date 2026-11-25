@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../entities/product.dart';
+import '../product_failure.dart';
 import '../repository.dart';
 
 class UpdateProductUsecase {
@@ -6,7 +9,7 @@ class UpdateProductUsecase {
 
   UpdateProductUsecase({required this.repository});
 
-  Future<int> call(Product product) async {
+  Future<Either<ProductFailure, int>> call(Product product) async {
     return repository.update(product);
   }
 }

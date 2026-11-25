@@ -264,6 +264,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get productPrice => 'Preço';
 
   @override
+  String get productSaveFailed => 'Não foi possível salvar o produto.';
+
+  @override
+  String get barcodeAlreadyRegistered =>
+      'Este código de barras já está cadastrado.';
+
+  @override
+  String get productNotFound => 'Produto não encontrado.';
+
+  @override
+  String get productsLoadFailed => 'Não foi possível carregar os produtos.';
+
+  @override
   String get productHintPrice => 'Ex: 49,90';
 
   @override

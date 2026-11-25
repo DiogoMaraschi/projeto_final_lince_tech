@@ -3,6 +3,7 @@ import '../../../core/utils/digits_only.dart';
 import '../../../entities/product.dart';
 import '../../../modules/imagePicker/usecases/capture_image_usecase.dart';
 import '../../../modules/imagePicker/usecases/pick_image_from_galery_usecase.dart';
+import '../../../modules/product/product_failure.dart';
 import '../../../modules/product/usecases/create_product_usecase.dart';
 import '../../../modules/product/usecases/delete_product_usecase.dart';
 import '../../../modules/product/usecases/update_product_usecase.dart';
@@ -52,6 +53,8 @@ class ProductController with ChangeNotifier {
 
   bool get isEditing => _productReceived != null;
 
+  ProductFailure? error;
+
   Future<void> captureImage() async {
     final path = await _captureImageUsecase();
 
@@ -70,28 +73,13 @@ class ProductController with ChangeNotifier {
     }
   }
 
-  void deleteSelectedImage(){
+  void deleteSelectedImage() {
     _imagePath = null;
     notifyListeners();
   }
 
   Future<bool> saveProduct() async {
-    final productEdited = convertTextToProduct();
-
-    try {
-      if (isEditing) {
-        await _updateProductUsecase(productEdited);
-      } else {
-        await _createProductUsecase(productEdited);
-      }
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  Product convertTextToProduct() {
-    return Product(
+    final productEdited = Product(
       id: _productReceived?.id,
       name: nameController.text,
       barcode: barcodeController.text,
@@ -100,6 +88,29 @@ class ProductController with ChangeNotifier {
       imagePath: _imagePath,
       salePrice: _parseMoney(salePriceController.text),
     );
+
+    try {
+      final result = isEditing
+          ? await _updateProductUsecase(productEdited)
+          : await _createProductUsecase(productEdited);
+
+      return result.fold<bool>(
+        (failure) {
+          error = failure;
+          return false;
+        },
+        (_) {
+          error = null;
+          return true;
+        },
+      );
+    } on Exception catch (e) {
+      debugPrint('Erro $e');
+      error = ProductFailure.saveFailed;
+      return false;
+    } finally {
+      notifyListeners();
+    }
   }
 
   double _parseMoney(String value) {

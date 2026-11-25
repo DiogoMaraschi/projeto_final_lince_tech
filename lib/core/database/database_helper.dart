@@ -33,7 +33,7 @@ class DatabaseHelper {
       CREATE TABLE products (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
-        barcode TEXT,
+        barcode TEXT NOT NULL UNIQUE,
         description TEXT,
         brand TEXT,
         image_path TEXT,
@@ -47,7 +47,7 @@ class DatabaseHelper {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
         legal_name TEXT,
-        cnpj TEXT UNIQUE,
+        cnpj TEXT NOT NULL UNIQUE,
         phone TEXT,
         email TEXT,
         cost_per_km REAL NOT NULL,

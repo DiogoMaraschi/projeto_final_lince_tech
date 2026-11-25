@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../entities/product.dart';
+import '../../../modules/product/product_failure.dart';
 import '../../../modules/product/usecases/get_all_products_usecase.dart';
-
 
 class ProductListController with ChangeNotifier {
   final GetAllProductsUsecase _getProductsUsecase;
@@ -10,28 +10,35 @@ class ProductListController with ChangeNotifier {
   ProductListController({required this._getProductsUsecase});
 
   bool _isLoading = false;
-  String? _errorMessage;
 
   List<Product> _products = [];
 
   bool get isLoading => _isLoading;
 
-  String? get errorMessage => _errorMessage;
-
   List<Product> get products => List.unmodifiable(_products);
 
-  Future<void> getProducts() async {
+  ProductListFailure? error;
+
+  Future<void> getAllProducts() async {
+    error = null;
     _isLoading = true;
-    _errorMessage = null;
     notifyListeners();
 
     try {
       final result = await _getProductsUsecase();
 
-      _products = result;
-    } catch (e) {
-      print('ERRO AO BUSCAR PRODUTOS: $e');
-      _errorMessage = 'Erro ao obter produtos';
+      result.fold(
+        (failure) {
+          error = failure;
+        },
+        (list) {
+          _products = list;
+          error = null;
+        },
+      );
+    } on Exception catch (e) {
+      debugPrint('Erro $e');
+      error = ProductListFailure.productsLoadFailed;
     } finally {
       _isLoading = false;
       notifyListeners();

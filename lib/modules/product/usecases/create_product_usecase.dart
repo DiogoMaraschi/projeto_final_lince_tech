@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../entities/product.dart';
+import '../product_failure.dart';
 import '../repository.dart';
 
 class CreateProductUsecase {
@@ -6,7 +9,7 @@ class CreateProductUsecase {
 
   CreateProductUsecase({required this.repository});
 
-  Future<int> call(Product product) {
-    return repository.insert(product);
+  Future<Either<ProductFailure, int>> call(Product product) {
+    return repository.createOrReactivate(product);
   }
 }

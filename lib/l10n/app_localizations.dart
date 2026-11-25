@@ -604,6 +604,30 @@ abstract class AppLocalizations {
   /// **'Preço'**
   String get productPrice;
 
+  /// No description provided for @productSaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar o produto.'**
+  String get productSaveFailed;
+
+  /// No description provided for @barcodeAlreadyRegistered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este código de barras já está cadastrado.'**
+  String get barcodeAlreadyRegistered;
+
+  /// No description provided for @productNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produto não encontrado.'**
+  String get productNotFound;
+
+  /// No description provided for @productsLoadFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar os produtos.'**
+  String get productsLoadFailed;
+
   /// No description provided for @productHintPrice.
   ///
   /// In pt, this message translates to:

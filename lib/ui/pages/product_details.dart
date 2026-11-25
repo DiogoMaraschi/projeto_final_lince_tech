@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../entities/product.dart';
 import '../../l10n/app_localizations.dart';
 import '../../main.dart';
+import '../../modules/product/product_failure.dart';
 import '../app_theme.dart';
 import '../controllers/product/product_controller.dart';
 import '../formatters/input_formatters.dart';
@@ -13,6 +14,7 @@ import '../validators/not_empty_validator.dart';
 import '../validators/positive_money_validator.dart';
 import '../widgets/bottom_button.dart';
 import '../widgets/delete_button.dart';
+import '../widgets/error_dialog.dart';
 import '../widgets/image_source_options_modal.dart';
 import '../widgets/labeled_text_form_field.dart';
 
@@ -208,12 +210,23 @@ class _ProductDetailsState extends StatelessWidget {
                 btnText: state.isEditing ? l10n.commonEdit : l10n.commonSave,
                 btnAction: () async {
                   if (_formKey.currentState!.validate()) {
-                    final success = await state.saveProduct();
+                    final saved = await state.saveProduct();
 
                     if (!context.mounted) return;
 
-                    if (success) {
+                    if (saved) {
                       Navigator.pop(context);
+                    } else {
+                      final message = switch (state.error) {
+                        null => throw UnimplementedError(),
+                        ProductFailure.saveFailed => l10n.productSaveFailed,
+                        ProductFailure.barcodeAlreadyRegistered =>
+                          l10n.barcodeAlreadyRegistered,
+                        ProductFailure.productNotFound =>
+                          l10n.productNotFound,
+                      };
+
+                      await showErrorDialog(context, message: message);
                     }
                   }
                 },
