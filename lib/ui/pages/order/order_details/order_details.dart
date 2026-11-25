@@ -10,6 +10,7 @@ import '../../../../entities/order/payment_type.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../main.dart';
 import '../../../../modules/order/order_failure.dart';
+import '../../../../modules/profile/profile_failure.dart';
 import '../../../controllers/carrier/carrier_list_controller.dart';
 import '../../../controllers/customer/customer_list_controller.dart';
 import '../../../controllers/order/order_details_controller.dart';
@@ -818,24 +819,43 @@ class _OrderDetailsPage extends StatelessWidget {
                                 if (saved) {
                                   Navigator.pop(context);
                                 } else {
-                                  final message = switch (controller.error) {
-                                    OrderFailure.invalidOrder =>
-                                      l10n.invalidOrder,
-                                    OrderFailure.deliveryNotCalculated =>
-                                      l10n.deliveryNotCalculated,
-                                    OrderFailure.profileCoordinatesMissing =>
-                                      l10n.profileCoordinatesMissing,
-                                    OrderFailure.saveFailed =>
-                                      l10n.orderSaveFailed,
-                                    OrderFailure.orderNotFound =>
-                                      l10n.orderNotFound,
-                                    null => l10n.orderSaveFailed,
-                                  };
+                                  if (controller.profileError != null) {
+                                    final message =
+                                        switch (controller.profileError!) {
+                                          ProfileFailure.profileNotFound ||
+                                          ProfileFailure
+                                              .profileCoordinatesMissing =>
+                                            l10n.profileCoordinatesMissing,
+                                          ProfileFailure.loadFailed =>
+                                            l10n.profileLoadFailed,
+                                          _ => l10n.orderSaveFailed,
+                                        };
 
-                                  await showErrorDialog(
-                                    context,
-                                    message: message,
-                                  );
+                                    await showErrorDialog(
+                                      context,
+                                      message: message,
+                                    );
+                                  } else {
+                                    final message = switch (controller
+                                        .orderError) {
+                                      OrderFailure.invalidOrder =>
+                                        l10n.invalidOrder,
+                                      OrderFailure.deliveryNotCalculated =>
+                                        l10n.deliveryNotCalculated,
+                                      OrderFailure.profileCoordinatesMissing =>
+                                        l10n.profileCoordinatesMissing,
+                                      OrderFailure.saveFailed =>
+                                        l10n.orderSaveFailed,
+                                      OrderFailure.orderNotFound =>
+                                        l10n.orderNotFound,
+                                      null => l10n.orderSaveFailed,
+                                    };
+
+                                    await showErrorDialog(
+                                      context,
+                                      message: message,
+                                    );
+                                  }
                                 }
                               },
                               child: controller.isEditing

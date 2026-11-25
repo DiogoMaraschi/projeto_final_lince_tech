@@ -1,7 +1,9 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../core/storage/preferences_service.dart';
 import '../../../entities/profile.dart';
+import '../../../modules/profile/profile_failure.dart';
 import '../../../modules/profile/usecases/get_profile_usecase.dart';
 
 class ProfileController with ChangeNotifier {
@@ -17,12 +19,13 @@ class ProfileController with ChangeNotifier {
   bool _isDark = false;
   Locale _locale = const Locale('pt');
 
-
   bool get isDark => _isDark;
 
   Locale get locale => _locale;
 
   Profile? get profile => _profile;
+
+  ProfileFailure? error;
 
   void loadTheme() {
     _isDark = preferences.getTheme();
@@ -42,11 +45,24 @@ class ProfileController with ChangeNotifier {
   }
 
   Future<void> loadProfile() async {
+    error = null;
+
     try {
-      _profile = await _getProfileUsecase();
+      final result = await _getProfileUsecase();
+
+      result.fold(
+        (failure) {
+          error = failure;
+        },
+        (data) {
+          _profile = data;
+        },
+      );
+    } on Exception catch (e) {
+      debugPrint('Erro $e');
+      error = ProfileFailure.loadFailed;
+    } finally {
       notifyListeners();
-    } catch (e) {
-      print('Erro ao carregar perfil: $e');
     }
   }
 }

@@ -151,6 +151,7 @@
   "invalidOrder": "Revisa los datos del pedido e inténtalo de nuevo.",
   "deliveryNotCalculated": "Calcula el costo de envío antes de guardar el pedido.",
   "profileCoordinatesMissing": "Configura la ubicación de la tienda en el perfil antes de calcular el envío.",
+  "profileLoadFailed": "No se pudo cargar el perfil.",
   "orderSaveFailed": "No se pudo guardar el pedido.",
   "orderNotFound": "No se encontró el pedido. Actualiza la lista e inténtalo de nuevo.",
   "orderEdit": "Editar pedido",

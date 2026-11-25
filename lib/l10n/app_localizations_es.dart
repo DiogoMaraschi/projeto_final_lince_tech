@@ -479,6 +479,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Configura la ubicación de la tienda en el perfil antes de calcular el envío.';
 
   @override
+  String get profileLoadFailed => 'No se pudo cargar el perfil.';
+
+  @override
   String get orderSaveFailed => 'No se pudo guardar el pedido.';
 
   @override

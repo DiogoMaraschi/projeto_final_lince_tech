@@ -1012,6 +1012,12 @@ abstract class AppLocalizations {
   /// **'Configure a localização da loja no perfil antes de calcular o frete.'**
   String get profileCoordinatesMissing;
 
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar o perfil.'**
+  String get profileLoadFailed;
+
   /// No description provided for @orderSaveFailed.
   ///
   /// In pt, this message translates to:

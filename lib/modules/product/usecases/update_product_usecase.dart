@@ -10,6 +10,10 @@ class UpdateProductUsecase {
   UpdateProductUsecase({required this.repository});
 
   Future<Either<ProductFailure, int>> call(Product product) async {
+    if(product.id == null){
+      return const Left(ProductFailure.productNotFound);
+    }
+
     return repository.update(product);
   }
 }

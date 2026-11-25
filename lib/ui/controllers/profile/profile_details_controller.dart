@@ -10,6 +10,7 @@ import '../../../modules/address/usecases/get_location_by_address_usecase.dart';
 import '../../../modules/cnpj/usecases/get_cnpj_usecase.dart';
 import '../../../modules/imagePicker/usecases/capture_image_usecase.dart';
 import '../../../modules/imagePicker/usecases/pick_image_from_galery_usecase.dart';
+import '../../../modules/profile/profile_failure.dart';
 import '../../../modules/profile/usecases/create_profile_usecase.dart';
 import '../../../modules/profile/usecases/get_profile_usecase.dart';
 import '../../../modules/profile/usecases/update_profile_usecase.dart';
@@ -66,6 +67,8 @@ class ProfileDetailsController with ChangeNotifier {
   LatLng defaultPosition = LatLng(-23.5505, -46.6333);
   Timer? _addressDebounce;
   String? _lastSearchedAddress;
+
+  ProfileFailure? error;
 
   bool get isEditing => _profileReceived != null;
 
@@ -197,62 +200,85 @@ class ProfileDetailsController with ChangeNotifier {
   }
 
   Future<bool> saveProfile() async {
-    try {
-      final profileEdited = convertTextToProfile();
-
-      if (isEditing) {
-        await _updateProfileUsecase(profileEdited);
-      } else {
-        await _createProfileUsecase(profileEdited);
-      }
-      return true;
-    } catch (e) {
-      debugPrint(e.toString());
+    final location = _location;
+    if (location == null) {
+      error = ProfileFailure.profileCoordinatesMissing;
+      notifyListeners();
       return false;
+    }
+
+    try {
+      final profileEdited = Profile(
+        id: _profileReceived?.id,
+        name: nameController.text,
+        legalName: legalNameController.text,
+        cnpj: digitsOnly(cnpjController.text),
+        state: stateController.text,
+        city: cityController.text,
+        zipCode: digitsOnly(zipcodeController.text),
+        street: streetController.text,
+        number: numberController.text,
+        neighborhood: neighborhoodController.text,
+        complement: complementController.text,
+        latitude: location!.latitude,
+        longitude: location.longitude,
+        imagePath: _imagePath,
+      );
+
+      final result = isEditing
+          ? await _updateProfileUsecase(profileEdited)
+          : await _createProfileUsecase(profileEdited);
+
+      return result.fold<bool>(
+        (failure) {
+          error = failure;
+          return false;
+        },
+        (_) {
+          error = null;
+          return true;
+        },
+      );
+    } on Exception catch (e) {
+      debugPrint('Erro $e');
+      error = ProfileFailure.saveFailed;
+      return false;
+    } finally {
+      notifyListeners();
     }
   }
 
   Future<void> getProfile() async {
+    error = null;
     _isLoading = true;
     notifyListeners();
 
     try {
       final result = await _getProfileUsecase();
-      _profileReceived = result;
-      if (result != null) {
+
+      result.fold(
+        (failure) {
+          error = failure;
+        },
+        (data) {
+          _profileReceived = data;
+        },
+      );
+
+      if (_profileReceived != null) {
         _fillFields(_profileReceived!);
-        _location = LatLng(result.latitude, result.longitude);
+        _location = LatLng(
+          _profileReceived!.latitude,
+          _profileReceived!.longitude,
+        );
       }
-    } catch (e) {
-      debugPrint('ERRO AO BUSCAR PERFIL: $e');
+    } on Exception catch (e) {
+      debugPrint('ERRO $e');
+      error = ProfileFailure.loadFailed;
     } finally {
       _isLoading = false;
       notifyListeners();
     }
-  }
-
-  Profile convertTextToProfile() {
-    final location = _location;
-    if (location == null) {
-      throw StateError('Busque a localização do endereço antes de salvar.');
-    }
-
-    return Profile(
-      id: _profileReceived?.id,
-      name: nameController.text,
-      legalName: legalNameController.text,
-      cnpj: digitsOnly(cnpjController.text),
-      state: stateController.text,
-      city: cityController.text,
-      zipCode: digitsOnly(zipcodeController.text),
-      street: streetController.text,
-      number: numberController.text,
-      neighborhood: neighborhoodController.text,
-      complement: complementController.text,
-      latitude: location.latitude,
-      longitude: location.longitude,
-      imagePath: _imagePath,
-    );
   }
 
   void _fillFields(Profile profile) {

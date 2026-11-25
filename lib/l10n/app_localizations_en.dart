@@ -474,6 +474,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Set the store location in the profile before calculating delivery.';
 
   @override
+  String get profileLoadFailed => 'Could not load the profile.';
+
+  @override
   String get orderSaveFailed => 'Could not save the order.';
 
   @override

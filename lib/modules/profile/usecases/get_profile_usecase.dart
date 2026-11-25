@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../entities/profile.dart';
+import '../profile_failure.dart';
 import '../repository.dart';
 
 class GetProfileUsecase {
@@ -6,7 +9,7 @@ class GetProfileUsecase {
 
   GetProfileUsecase({required this.repository});
 
-  Future<Profile?> call()async{
+  Future<Either<ProfileFailure, Profile>> call() async {
     return repository.getProfile();
   }
 }

@@ -477,6 +477,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Configure a localização da loja no perfil antes de calcular o frete.';
 
   @override
+  String get profileLoadFailed => 'Não foi possível carregar o perfil.';
+
+  @override
   String get orderSaveFailed => 'Não foi possível salvar o pedido.';
 
   @override

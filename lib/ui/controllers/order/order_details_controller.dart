@@ -24,6 +24,7 @@ import '../../../modules/order/usecases/generate_order_pdf_usecase.dart';
 import '../../../modules/order/usecases/get_installments_usecase.dart';
 import '../../../modules/order/usecases/get_order_for_editing_usecase.dart';
 import '../../../modules/order/usecases/update_order_usecase.dart';
+import '../../../modules/profile/profile_failure.dart';
 import '../../../modules/profile/usecases/get_profile_usecase.dart';
 import '../../../modules/routes/usecases/get_driving_route_usecase.dart';
 
@@ -69,7 +70,8 @@ class OrderDetailsController with ChangeNotifier {
   double? _deliveryValue;
   PaymentItem? _selectedPaymentItem;
   String? _createdAt;
-  OrderFailure? error;
+  OrderFailure? orderError;
+  ProfileFailure? profileError;
 
   double? get deliveryValue => _deliveryValue;
 
@@ -253,10 +255,22 @@ class OrderDetailsController with ChangeNotifier {
 
   Future<void> getProfile() async {
     try {
-      _profile = await getProfileUsecase();
+      final result = await getProfileUsecase();
+
+      result.fold(
+        (failure) {
+          profileError = failure;
+        },
+        (data) {
+          profileError = null;
+          _profile = data;
+        },
+      );
+    } on Exception catch (e) {
+      debugPrint('Erro $e');
+      profileError = ProfileFailure.loadFailed;
+    } finally {
       notifyListeners();
-    } catch (e) {
-      debugPrint('Não foi possível retornar os dados $e');
     }
   }
 
@@ -348,13 +362,13 @@ class OrderDetailsController with ChangeNotifier {
         carrier?.id == null ||
         selectedPaymentItem == null ||
         products.isEmpty) {
-      error = OrderFailure.invalidOrder;
+      orderError = OrderFailure.invalidOrder;
       notifyListeners();
       return false;
     }
 
     if (freight == null) {
-      error = OrderFailure.deliveryNotCalculated;
+      orderError = OrderFailure.deliveryNotCalculated;
       notifyListeners();
       return false;
     }
@@ -382,18 +396,18 @@ class OrderDetailsController with ChangeNotifier {
 
       return result.fold<bool>(
         (failure) {
-          error = failure;
+          orderError = failure;
           return false;
         },
         (_) {
-          error = null;
+          orderError = null;
           return true;
         },
       );
     } on Exception catch (e) {
       debugPrint('Erro $e');
 
-      error = OrderFailure.saveFailed;
+      orderError = OrderFailure.saveFailed;
       return false;
     } finally {
       notifyListeners();
@@ -406,31 +420,39 @@ class OrderDetailsController with ChangeNotifier {
     notifyListeners();
 
     try {
-      _profile = await getProfileUsecase();
+      final resultForProfile = await getProfileUsecase();
 
-      if (orderId != null) {
-        final result = await getOrderForEditingUsecase(orderId);
+      resultForProfile.fold(
+        (failure) {
+          profileError = failure;
+        },
+        (data) {
+          profileError = null;
+          _profile = data;
+        },
+      );
 
-        if (result == null) {
-          throw StateError('Pedido não encontrado.');
-        }
+      final result = await getOrderForEditingUsecase(orderId);
 
-        final order = result.order;
-
-        _selectedCustomer = result.customer;
-        _selectedCarrier = result.carrier;
-        _selectedProducts = order.items;
-        _selectedPaymentItem = order.paymentItem;
-        _deliveryValue = order.freight;
-        _createdAt = order.createdAt;
-
-        paymentNotesController.text = order.paymentNotes ?? '';
-        generalNotesController.text = order.generalNotes ?? '';
-
-        await getDrivingRoute();
+      if (result == null) {
+        orderError = OrderFailure.orderNotFound;
       }
+
+      final order = result!.order;
+
+      _selectedCustomer = result.customer;
+      _selectedCarrier = result.carrier;
+      _selectedProducts = order.items;
+      _selectedPaymentItem = order.paymentItem;
+      _deliveryValue = order.freight;
+      _createdAt = order.createdAt;
+
+      paymentNotesController.text = order.paymentNotes ?? '';
+      generalNotesController.text = order.generalNotes ?? '';
+
+      await getDrivingRoute();
     } catch (e) {
-      _errorMessage = 'Não foi possível carregar o pedido.';
+      orderError = OrderFailure.orderNotFound;
     } finally {
       _isLoading = false;
       notifyListeners();

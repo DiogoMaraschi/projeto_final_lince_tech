@@ -40,7 +40,6 @@ class OrderListController with ChangeNotifier {
     try {
       final result = await getAllOrderSummariesUsecase();
 
-
       result.fold(
         (failure) {
           error = failure;
@@ -61,18 +60,19 @@ class OrderListController with ChangeNotifier {
 
   Future<Uint8List> generatePdf(int orderId, int primaryColorArgb) async {
     final order = await getOrderForEditingUsecase(orderId);
-    final profile = await getProfileUsecase();
 
     if (order == null) {
       throw StateError('Pedido não encontrado.');
     }
 
-    if (profile == null) {
-      throw StateError(
-        'Cadastre o perfil da loja antes de gerar o comprovante.',
-      );
-    }
+    final profileResult = await getProfileUsecase();
 
-    return await generateOrderPdfUsecase(order, profile, primaryColorArgb);
+    final profile = profileResult.fold(
+      (failure) =>
+          throw StateError('Não foi possível carregar o perfil: $failure'),
+      (profile) => profile,
+    );
+
+    return generateOrderPdfUsecase(order, profile, primaryColorArgb);
   }
 }
