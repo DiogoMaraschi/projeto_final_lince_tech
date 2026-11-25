@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/utils/digits_only.dart';
 import '../../../entities/carrier.dart';
+import '../../../modules/carrier/carrier_failure.dart';
 import '../../../modules/carrier/usecases/create_carrier_usecase.dart';
 import '../../../modules/carrier/usecases/delete_carrier_usecase.dart';
 import '../../../modules/carrier/usecases/update_carrier_usecase.dart';
 import '../../../modules/cnpj/usecases/get_cnpj_usecase.dart';
-import '../../formatters/input_formatters.dart';
 
 class CarrierController with ChangeNotifier {
   final Carrier? _carrierReceived;
@@ -40,6 +40,8 @@ class CarrierController with ChangeNotifier {
   bool get isLoading => _isLoading;
 
   bool get isEditing => _carrierReceived != null;
+
+  CarrierFailure? error;
 
   @override
   void dispose() {
@@ -77,23 +79,7 @@ class CarrierController with ChangeNotifier {
   }
 
   Future<bool> saveCarrier() async {
-    final carrierEdited = convertTextToCarrier();
-
-    try {
-      if (isEditing) {
-        await _updateCarrierUsecase(carrierEdited);
-      } else {
-        await _createCarrierUsecase(carrierEdited);
-      }
-      return true;
-    } catch (e) {
-      print('Erro ao salvar carrier: $e');
-      return false;
-    }
-  }
-
-  Carrier convertTextToCarrier() {
-    return Carrier(
+    final carrierEdited = Carrier(
       id: _carrierReceived?.id,
       name: nameController.text,
       costPerKm: _parseMoney(costPerKmController.text),
@@ -103,6 +89,27 @@ class CarrierController with ChangeNotifier {
       cnpj: digitsOnly(cnpjController.text),
       phoneNumber: digitsOnly(phoneController.text),
     );
+
+    try {
+      final result = isEditing
+          ? await _updateCarrierUsecase(carrierEdited)
+          : await _createCarrierUsecase(carrierEdited);
+
+      return result.fold((failure){
+        error = failure;
+        return false;
+      }, (_){
+        error = null;
+        return true;
+      });
+    } on Exception catch (e) {
+      debugPrint('Erro $e');
+      error = CarrierFailure.saveFailed;
+      return false;
+    }
+    finally {
+      notifyListeners();
+    }
   }
 
   double _parseMoney(String value) {

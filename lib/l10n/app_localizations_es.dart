@@ -329,6 +329,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo obtener la ubicación de la dirección.';
 
   @override
+  String get carrierSaveFailed => 'No se pudo guardar el transportista.';
+
+  @override
+  String get carrierNotFound => 'No se encontró el transportista.';
+
+  @override
+  String get carriersLoadFailed => 'No se pudieron cargar los transportistas.';
+
+  @override
   String get orderNoCustomers => 'No hay clientes registrados';
 
   @override

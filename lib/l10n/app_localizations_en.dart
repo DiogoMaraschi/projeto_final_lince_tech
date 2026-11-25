@@ -328,6 +328,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationNotObtained => 'Could not get the address location.';
 
   @override
+  String get carrierSaveFailed => 'Could not save the carrier.';
+
+  @override
+  String get carrierNotFound => 'Carrier not found.';
+
+  @override
+  String get carriersLoadFailed => 'Could not load carriers.';
+
+  @override
   String get orderNoCustomers => 'No customers registered';
 
   @override

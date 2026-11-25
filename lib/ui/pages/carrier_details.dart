@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../entities/carrier.dart';
 import '../../l10n/app_localizations.dart';
 import '../../main.dart';
+import '../../modules/carrier/carrier_failure.dart';
 import '../controllers/carrier/carrier_controller.dart';
 import '../formatters/input_formatters.dart';
 import '../validators/cnpj_validator.dart';
@@ -14,6 +15,7 @@ import '../validators/phone_validator.dart';
 import '../validators/positive_money_validator.dart';
 import '../widgets/bottom_button.dart';
 import '../widgets/delete_button.dart';
+import '../widgets/error_dialog.dart';
 import '../widgets/labeled_text_form_field.dart';
 
 class CarrierDetailsPage extends StatelessWidget {
@@ -204,11 +206,23 @@ class _CarrierDetailPage extends StatelessWidget {
                   if (!_formKey.currentState!.validate()) {
                     return;
                   }
-                  await state.saveCarrier();
+                  final saved = await state.saveCarrier();
 
                   if (!context.mounted) return;
 
-                  Navigator.pop(context);
+                  if (saved) {
+                    Navigator.pop(context);
+                  } else {
+                    final message = switch (state.error) {
+                      null => l10n.carrierSaveFailed,
+                      CarrierFailure.saveFailed => l10n.carrierSaveFailed,
+                      CarrierFailure.cnpjAlreadyRegistered =>
+                        l10n.cnpjAlreadyRegistered,
+                      CarrierFailure.carrierNotFound => l10n.carrierNotFound,
+                    };
+
+                    await showErrorDialog(context, message: message);
+                  }
                 },
               ),
               if (state.isEditing)

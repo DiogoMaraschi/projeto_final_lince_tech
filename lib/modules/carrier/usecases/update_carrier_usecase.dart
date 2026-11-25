@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../entities/carrier.dart';
+import '../carrier_failure.dart';
 import '../repository.dart';
 
 class UpdateCarrierUsecase {
@@ -6,7 +9,7 @@ class UpdateCarrierUsecase {
 
   UpdateCarrierUsecase({required this.repository});
 
-  Future<int> call(Carrier carrier) async {
+  Future<Either<CarrierFailure, int>> call(Carrier carrier) async {
     return repository.update(carrier);
   }
 }

@@ -34,18 +34,18 @@ class _CostumerListPage extends StatelessWidget {
               ? Center(child: CircularProgressIndicator())
               : state.error != null
               ? Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(l10n.customersLoadFailed),
-                const SizedBox(height: 12),
-                TextButton(
-                  onPressed: () => state.getAllCustomers(),
-                  child: Text(l10n.tryAgain),
-                ),
-              ],
-            ),
-          )
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l10n.customersLoadFailed),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: () => state.getAllCustomers(),
+                        child: Text(l10n.tryAgain),
+                      ),
+                    ],
+                  ),
+                )
               : state.customers.isEmpty
               ? Center(child: Text(l10n.customerListEmpty))
               : ListView.builder(
@@ -55,17 +55,17 @@ class _CostumerListPage extends StatelessWidget {
                     final customer = state.customers[index];
                     return CustomerCard(
                       customer: customer,
-                      onTap: () async{
-                       await Navigator.push(
+                      onTap: () async {
+                        await Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) =>
                                 CustomerDetailsPage(customer: customer),
                           ),
                         );
-                       if (!context.mounted) return;
+                        if (!context.mounted) return;
 
-                       await state.getAllCustomers();
+                        await state.getAllCustomers();
                       },
                     );
                   },

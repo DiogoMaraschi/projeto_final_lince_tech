@@ -1,13 +1,17 @@
+import 'package:dartz/dartz.dart';
+import 'package:sqflite/sqflite.dart';
+
 import '../../core/database/database_helper.dart';
 import './models/carrier_model.dart';
 import '../../entities/carrier.dart';
+import 'carrier_failure.dart';
 
 abstract class CarrierRepository {
-  Future<int> insert(Carrier carrier);
+  Future<Either<CarrierFailure, int>> createOrReactivate(Carrier carrier);
 
-  Future<List<Carrier>> getAllCarriers();
+  Future<Either<CarrierListFailure, List<Carrier>>> getAllCarriers();
 
-  Future<int> update(Carrier carrier);
+  Future<Either<CarrierFailure, int>> update(Carrier carrier);
 
   Future<int> softDelete(int id);
 
@@ -21,36 +25,119 @@ class CarrierRepositoryImpl implements CarrierRepository {
 
   static const String tableName = 'carriers';
 
-  @override
-  Future<int> insert(Carrier carrier) async {
+  Future<Either<CarrierFailure, int>> createOrReactivate(
+    Carrier carrier,
+  ) async {
     final carrierModel = CarrierModel.fromEntity(carrier);
 
-    final conn = await databaseHelper.database;
+    try {
+      final conn = await databaseHelper.database;
 
-    return conn.insert(tableName, carrierModel.toMap());
+      return await conn.transaction<Either<CarrierFailure, int>>((txn) async {
+        final existingRows = await txn.query(
+          tableName,
+          where: 'cnpj = ?',
+          whereArgs: [carrier.cnpj],
+        );
+
+        if (existingRows.isNotEmpty) {
+          final row = existingRows.first;
+          final existingId = row['id'] as int;
+          final isDeleted = row['deleted_at'] != null;
+
+          if (!isDeleted) {
+            return const Left(CarrierFailure.cnpjAlreadyRegistered);
+          }
+
+          await txn.update(
+            tableName,
+            {'deleted_at': null},
+            where: 'id = ? AND deleted_at IS NOT NULL',
+            whereArgs: [existingId],
+          );
+
+          return Right(existingId);
+        }
+
+        final newId = await txn.insert(tableName, carrierModel.toMap());
+
+        return Right(newId);
+      });
+    } on DatabaseException catch (e) {
+      if (e.isUniqueConstraintError()) {
+        return const Left(CarrierFailure.cnpjAlreadyRegistered);
+      }
+
+      return const Left(CarrierFailure.saveFailed);
+    }
   }
 
   @override
-  Future<List<Carrier>> getAllCarriers() async {
-    final conn = await databaseHelper.database;
+  Future<Either<CarrierListFailure, List<Carrier>>> getAllCarriers() async {
+    try {
+      final conn = await databaseHelper.database;
 
-    final result = await conn.query(tableName, where: 'deleted_at IS NULL');
+      final rows = await conn.query(tableName, where: 'deleted_at IS NULL');
 
-    return result.map((map) => CarrierModel.fromMap(map)).toList();
+      return Right(rows.map(CarrierModel.fromMap).toList());
+    } on DatabaseException {
+      return const Left(CarrierListFailure.carriersLoadFailed);
+    }
   }
 
   @override
-  Future<int> update(Carrier carrier) async {
+  Future<Either<CarrierFailure, int>> update(Carrier carrier) async {
     final carrierModel = CarrierModel.fromEntity(carrier);
 
-    final conn = await databaseHelper.database;
+    try {
+      final conn = await databaseHelper.database;
 
-    return await conn.update(
-      tableName,
-      carrierModel.toMap(),
-      where: 'id = ?',
-      whereArgs: [carrier.id],
-    );
+      return await conn.transaction<Either<CarrierFailure, int>>((txn) async {
+        final currentRows = await txn.query(
+          tableName,
+          columns: ['cnpj'],
+          where: 'id = ?',
+          whereArgs: [carrier.id],
+          limit: 1,
+        );
+
+        if (currentRows.isEmpty) {
+          return const Left(CarrierFailure.carrierNotFound);
+        }
+
+        final currentCnpj = currentRows.first['cnpj'] as String;
+
+        if (currentCnpj != carrier.cnpj) {
+          final duplicateRows = await txn.query(
+            tableName,
+            columns: ['id'],
+            where: 'cnpj = ?',
+            whereArgs: [carrier.cnpj],
+            limit: 1,
+          );
+
+          if (duplicateRows.isNotEmpty) {
+            return const Left(CarrierFailure.cnpjAlreadyRegistered);
+          }
+        }
+
+        final updatedRows = await txn.update(
+          tableName,
+          carrierModel.toMap(),
+          where: 'id = ?',
+          whereArgs: [carrier.id],
+        );
+
+        return updatedRows > 0
+            ? Right(updatedRows)
+            : const Left(CarrierFailure.carrierNotFound);
+      });
+    } on DatabaseException catch (e) {
+      if (e.isUniqueConstraintError()) {
+        return const Left(CarrierFailure.cnpjAlreadyRegistered);
+      }
+      return const Left(CarrierFailure.saveFailed);
+    }
   }
 
   @override
@@ -60,7 +147,7 @@ class CarrierRepositoryImpl implements CarrierRepository {
     return conn.update(
       tableName,
       {'deleted_at': DateTime.now().toIso8601String()},
-      where: 'id = ?',
+      where: 'id = ? AND deleted_at IS NULL',
       whereArgs: [id],
     );
   }

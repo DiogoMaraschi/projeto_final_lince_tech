@@ -724,6 +724,24 @@ abstract class AppLocalizations {
   /// **'Não foi possível obter a localização do endereço.'**
   String get locationNotObtained;
 
+  /// No description provided for @carrierSaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar a transportadora.'**
+  String get carrierSaveFailed;
+
+  /// No description provided for @carrierNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transportadora não encontrada.'**
+  String get carrierNotFound;
+
+  /// No description provided for @carriersLoadFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar as transportadoras.'**
+  String get carriersLoadFailed;
+
   /// No description provided for @orderNoCustomers.
   ///
   /// In pt, this message translates to:

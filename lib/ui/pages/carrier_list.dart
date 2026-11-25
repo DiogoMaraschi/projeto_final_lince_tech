@@ -32,6 +32,20 @@ class _CarrierListPage extends StatelessWidget {
         return Scaffold(
           body: state.isLoading
               ? Center(child: CircularProgressIndicator())
+              : state.error != null
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l10n.carriersLoadFailed),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: () => state.getAllCarriers(),
+                        child: Text(l10n.tryAgain),
+                      ),
+                    ],
+                  ),
+                )
               : state.carriers.isEmpty
               ? Center(child: Text(l10n.carrierListEmpty))
               : ListView.builder(
