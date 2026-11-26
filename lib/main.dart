@@ -3,8 +3,8 @@ import 'package:projeto_final_lince_tech/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/dependencies/injection.dart';
 import 'ui/app_theme.dart';
-import 'ui/controllers/profile/profile_controller.dart';
-import 'ui/pages/main_navigation_page.dart';
+import 'ui/profile/controllers/profile_controller.dart';
+import 'ui/main_navigation_page.dart';
 
 late final Injection injection;
 
