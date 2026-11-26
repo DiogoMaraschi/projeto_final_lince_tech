@@ -5,17 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../../main.dart';
-import '../app_theme.dart';
-import '../controllers/profile/profile_details_controller.dart';
-import '../formatters/input_formatters.dart';
-import '../validators/cnpj_validator.dart';
-import '../validators/not_empty_validator.dart';
-import '../widgets/address_form.dart';
-import '../widgets/bottom_button.dart';
-import '../widgets/image_source_options_modal.dart';
-import '../widgets/labeled_text_form_field.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../main.dart';
+import '../../app_theme.dart';
+import '../../controllers/profile/profile_details_controller.dart';
+import '../../formatters/input_formatters.dart';
+import '../../validators/cnpj_validator.dart';
+import '../../validators/not_empty_validator.dart';
+import '../../widgets/address_form.dart';
+import '../../widgets/bottom_button.dart';
+import '../../widgets/image_source_options_modal.dart';
+import '../../widgets/labeled_text_form_field.dart';
 
 class ProfileDetailsPage extends StatelessWidget {
   ProfileDetailsPage({super.key});

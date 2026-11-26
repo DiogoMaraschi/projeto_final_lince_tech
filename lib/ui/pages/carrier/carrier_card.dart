@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../core/formatters/display_formatters.dart';
-import '../../entities/carrier.dart';
-import '../../l10n/app_localizations.dart';
-import '../app_theme.dart';
-import '../formatters/input_formatters.dart';
+import '../../../core/formatters/display_formatters.dart';
+import '../../../entities/carrier.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../app_theme.dart';
+import '../../formatters/input_formatters.dart';
 
 class CarrierCard extends StatelessWidget {
   const CarrierCard({super.key, required this.carrier, required this._onTap});

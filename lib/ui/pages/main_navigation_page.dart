@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 
-import 'carrier_list.dart';
-import 'costumer_list.dart';
-import 'order/order_details/order_details.dart';
 import 'order/order_list/order_list.dart';
-import 'product_list.dart';
-import 'profile.dart';
-import 'profile_details.dart';
+import 'profile/profile.dart';
 import 'records_page.dart';
 
 class MainNavigationPage extends StatefulWidget {

@@ -202,6 +202,24 @@ abstract class AppLocalizations {
   /// **'7891234567895'**
   String get productHintBarcode;
 
+  /// No description provided for @productBarcodeInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe um código EAN-13 válido com 13 dígitos.'**
+  String get productBarcodeInvalid;
+
+  /// No description provided for @barcodeScannerTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler código de barras'**
+  String get barcodeScannerTitle;
+
+  /// No description provided for @barcodeScannerCameraError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível acessar a câmera. Verifique a permissão nas configurações do dispositivo.'**
+  String get barcodeScannerCameraError;
+
   /// No description provided for @productDescription.
   ///
   /// In pt, this message translates to:

@@ -3,20 +3,21 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../entities/product.dart';
-import '../../l10n/app_localizations.dart';
-import '../../main.dart';
-import '../../modules/product/product_failure.dart';
-import '../app_theme.dart';
-import '../controllers/product/product_controller.dart';
-import '../formatters/input_formatters.dart';
-import '../validators/not_empty_validator.dart';
-import '../validators/positive_money_validator.dart';
-import '../widgets/bottom_button.dart';
-import '../widgets/delete_button.dart';
-import '../widgets/error_dialog.dart';
-import '../widgets/image_source_options_modal.dart';
-import '../widgets/labeled_text_form_field.dart';
+import '../../../entities/product.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../main.dart';
+import '../../../modules/product/product_failure.dart';
+import '../../app_theme.dart';
+import '../../controllers/product/product_controller.dart';
+import '../../formatters/input_formatters.dart';
+import '../../validators/not_empty_validator.dart';
+import '../../validators/positive_money_validator.dart';
+import '../../widgets/bottom_button.dart';
+import '../../widgets/delete_button.dart';
+import '../../widgets/error_dialog.dart';
+import '../../widgets/image_source_options_modal.dart';
+import '../../widgets/labeled_text_form_field.dart';
+import 'barcode_scanner_page.dart';
 
 class ProductDetailsPage extends StatelessWidget {
   const ProductDetailsPage({super.key, this.product});
@@ -155,9 +156,22 @@ class _ProductDetailsState extends StatelessWidget {
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(14),
                           ],
-                          suffixIcon: const Icon(
-                            Icons.qr_code_scanner,
-                            size: 28,
+                          suffixIcon: IconButton(
+                            onPressed: () async {
+                              final barcode = await Navigator.push<String>(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BarcodeScannerPage(),
+                                ),
+                              );
+
+                              if(!context.mounted) return;
+
+                              if (barcode != null) {
+                                state.barcodeController.text = barcode;
+                              }
+                            },
+                            icon: const Icon(Icons.qr_code_scanner, size: 28),
                           ),
                         ),
 
@@ -222,8 +236,7 @@ class _ProductDetailsState extends StatelessWidget {
                         ProductFailure.saveFailed => l10n.productSaveFailed,
                         ProductFailure.barcodeAlreadyRegistered =>
                           l10n.barcodeAlreadyRegistered,
-                        ProductFailure.productNotFound =>
-                          l10n.productNotFound,
+                        ProductFailure.productNotFound => l10n.productNotFound,
                       };
 
                       await showErrorDialog(context, message: message);

@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../controllers/profile/profile_controller.dart';
-import '../formatters/input_formatters.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../controllers/profile/profile_controller.dart';
+import '../../formatters/input_formatters.dart';
 import 'profile_details.dart';
 
 class ProfilePage extends StatelessWidget {

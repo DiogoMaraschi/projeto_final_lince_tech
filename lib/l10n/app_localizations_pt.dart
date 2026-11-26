@@ -60,6 +60,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get productHintBarcode => '7891234567895';
 
   @override
+  String get productBarcodeInvalid =>
+      'Informe um código EAN-13 válido com 13 dígitos.';
+
+  @override
+  String get barcodeScannerTitle => 'Ler código de barras';
+
+  @override
+  String get barcodeScannerCameraError =>
+      'Não foi possível acessar a câmera. Verifique a permissão nas configurações do dispositivo.';
+
+  @override
   String get productDescription => 'Descrição';
 
   @override

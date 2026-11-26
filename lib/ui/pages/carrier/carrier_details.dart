@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../entities/carrier.dart';
-import '../../l10n/app_localizations.dart';
-import '../../main.dart';
-import '../../modules/carrier/carrier_failure.dart';
-import '../controllers/carrier/carrier_controller.dart';
-import '../formatters/input_formatters.dart';
-import '../validators/cnpj_validator.dart';
-import '../validators/email_validator.dart';
-import '../validators/not_empty_validator.dart';
-import '../validators/phone_validator.dart';
-import '../validators/positive_money_validator.dart';
-import '../widgets/bottom_button.dart';
-import '../widgets/delete_button.dart';
-import '../widgets/error_dialog.dart';
-import '../widgets/labeled_text_form_field.dart';
+import '../../../entities/carrier.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../main.dart';
+import '../../../modules/carrier/carrier_failure.dart';
+import '../../controllers/carrier/carrier_controller.dart';
+import '../../formatters/input_formatters.dart';
+import '../../validators/cnpj_validator.dart';
+import '../../validators/email_validator.dart';
+import '../../validators/not_empty_validator.dart';
+import '../../validators/phone_validator.dart';
+import '../../validators/positive_money_validator.dart';
+import '../../widgets/bottom_button.dart';
+import '../../widgets/delete_button.dart';
+import '../../widgets/error_dialog.dart';
+import '../../widgets/labeled_text_form_field.dart';
 
 class CarrierDetailsPage extends StatelessWidget {
   const CarrierDetailsPage({super.key, this.carrier});

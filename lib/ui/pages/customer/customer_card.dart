@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/formatters/display_formatters.dart';
-import '../../entities/customer/costumer.dart';
-import '../../l10n/app_localizations.dart';
+import '../../../core/formatters/display_formatters.dart';
+import '../../../entities/customer/costumer.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CustomerCard extends StatelessWidget {
   CustomerCard({super.key, required this.customer, required this.onTap});

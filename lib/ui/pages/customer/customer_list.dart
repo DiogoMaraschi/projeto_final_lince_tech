@@ -1,32 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../../main.dart';
-import '../controllers/product/product_list_controller.dart';
-import '../widgets/product_card.dart';
-import 'product_details.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../main.dart';
+import '../../controllers/customer/customer_list_controller.dart';
+import 'customer_card.dart';
+import 'customers_details.dart';
 
-class ProductListPage extends StatelessWidget {
-  const ProductListPage({super.key});
+class CustomerListPage extends StatelessWidget {
+  const CustomerListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => ProductListController(
-        getProductsUsecase: injection.getAllProductsUsecase,
-      )..getAllProducts(),
-      child: const _ProductListPage(),
+      create: (_) => CustomerListController(
+        getAllCustomersUsecase: injection.getAllCustomersUsecase,
+      )..getAllCustomers(),
+      child: _CustomerListPage(),
     );
   }
 }
 
-class _ProductListPage extends StatelessWidget {
-  const _ProductListPage();
+class _CustomerListPage extends StatelessWidget {
+  const _CustomerListPage();
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<ProductListController>(
+    return Consumer<CustomerListController>(
       builder: (context, state, child) {
         final l10n = AppLocalizations.of(context)!;
         return Scaffold(
@@ -37,49 +37,48 @@ class _ProductListPage extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(l10n.productsLoadFailed),
+                      Text(l10n.customersLoadFailed),
                       const SizedBox(height: 12),
                       TextButton(
-                        onPressed: () => state.getAllProducts(),
+                        onPressed: () => state.getAllCustomers(),
                         child: Text(l10n.tryAgain),
                       ),
                     ],
                   ),
                 )
-              : state.products.isEmpty
-              ? Center(child: Text(l10n.productListEmpty))
+              : state.customers.isEmpty
+              ? Center(child: Text(l10n.customerListEmpty))
               : ListView.builder(
                   padding: const EdgeInsets.all(16),
-                  itemCount: state.products.length,
+                  itemCount: state.customers.length,
                   itemBuilder: (context, index) {
-                    final product = state.products[index];
-                    return ProductCard(
-                      product: product,
+                    final customer = state.customers[index];
+                    return CustomerCard(
+                      customer: customer,
                       onTap: () async {
                         await Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) =>
-                                ProductDetailsPage(product: product),
+                                CustomerDetailsPage(customer: customer),
                           ),
                         );
                         if (!context.mounted) return;
 
-                        await state.getAllProducts();
+                        await state.getAllCustomers();
                       },
                     );
                   },
                 ),
           floatingActionButton: FloatingActionButton(
-            heroTag: null,
             onPressed: () async {
               await Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => ProductDetailsPage()),
+                MaterialPageRoute(builder: (context) => CustomerDetailsPage()),
               );
               if (!context.mounted) return;
 
-              await state.getAllProducts();
+              state.getAllCustomers();
             },
             backgroundColor: const Color(0xFF4F46E5),
             foregroundColor: Colors.white,

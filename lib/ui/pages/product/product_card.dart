@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../core/formatters/display_formatters.dart';
-import '../../entities/product.dart';
-import '../../l10n/app_localizations.dart';
-import '../formatters/input_formatters.dart';
+import '../../../core/formatters/display_formatters.dart';
+import '../../../entities/product.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../formatters/input_formatters.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this._product, required this.onTap});
