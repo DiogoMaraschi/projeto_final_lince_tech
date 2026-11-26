@@ -138,6 +138,19 @@
   "orderDiscounts": "Descuentos",
   "orderDelivery": "Entrega",
   "orderPaymentFee": "Recargo por pago",
+  "orderPdfHeading": "PEDIDO",
+  "orderPdfIssuedAt": "EMITIDO EL: {date}",
+  "orderPdfFreight": "Flete",
+  "orderPdfProduct": "Producto",
+  "orderPdfQuantity": "Cant.",
+  "orderPdfUnitPrice": "Precio unit.",
+  "@orderPdfIssuedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orderTotal": "Total",
   "orderPaymentNotesTitle": "Observaciones del pago",
   "orderNotesTitle": "Observaciones",

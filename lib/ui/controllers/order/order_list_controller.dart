@@ -58,7 +58,11 @@ class OrderListController with ChangeNotifier {
     }
   }
 
-  Future<Uint8List> generatePdf(int orderId, int primaryColorArgb) async {
+  Future<Uint8List> generatePdf(
+    int orderId,
+    int primaryColorArgb,
+    BuildContext context,
+  ) async {
     final order = await getOrderForEditingUsecase(orderId);
 
     if (order == null) {
@@ -73,6 +77,6 @@ class OrderListController with ChangeNotifier {
       (profile) => profile,
     );
 
-    return generateOrderPdfUsecase(order, profile, primaryColorArgb);
+    return generateOrderPdfUsecase(context, order, profile, primaryColorArgb);
   }
 }

@@ -934,6 +934,42 @@ abstract class AppLocalizations {
   /// **'Taxa do pagamento'**
   String get orderPaymentFee;
 
+  /// No description provided for @orderPdfHeading.
+  ///
+  /// In pt, this message translates to:
+  /// **'PEDIDO'**
+  String get orderPdfHeading;
+
+  /// No description provided for @orderPdfIssuedAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'EMITIDO EM: {date}'**
+  String orderPdfIssuedAt(String date);
+
+  /// No description provided for @orderPdfFreight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Frete'**
+  String get orderPdfFreight;
+
+  /// No description provided for @orderPdfProduct.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produto'**
+  String get orderPdfProduct;
+
+  /// No description provided for @orderPdfQuantity.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qtd.'**
+  String get orderPdfQuantity;
+
+  /// No description provided for @orderPdfUnitPrice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preço un.'**
+  String get orderPdfUnitPrice;
+
   /// No description provided for @orderTotal.
   ///
   /// In pt, this message translates to:

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/formatters/display_formatters.dart';
 import '../../../../entities/order/order_summary.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../formatters/input_formatters.dart';
 
 class OrderListCard extends StatelessWidget {
   const OrderListCard({
@@ -61,16 +59,12 @@ class OrderListCard extends StatelessWidget {
                     orderSummary.customerName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                    ),
+                    style: const TextStyle(fontSize: 14),
                   ),
                   const SizedBox(height: 7),
                   Text(
                     '${orderSummary.productsCount == 1 ? l10n.orderProductsCountSingular(orderSummary.productsCount.toString()) : l10n.orderProductsCountPlural(orderSummary.productsCount.toString())} · ${DisplayFormatters.formatDate(orderSummary.created_at)}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                    ),
+                    style: const TextStyle(fontSize: 12),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -89,17 +83,11 @@ class OrderListCard extends StatelessWidget {
             IconButton(
               tooltip: 'Gerar PDF',
               onPressed: onGeneratePdf,
-              icon:  Icon(
-                Icons.picture_as_pdf_outlined,
-                color: colors.primary,
-              ),
+              icon: Icon(Icons.picture_as_pdf_outlined, color: colors.primary),
             ),
             IconButton(
               onPressed: onTap,
-              icon: const Icon(
-                Icons.chevron_right,
-                size: 28,
-              ),
+              icon: const Icon(Icons.chevron_right, size: 28),
             ),
           ],
         ),

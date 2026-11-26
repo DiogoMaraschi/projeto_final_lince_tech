@@ -1,19 +1,26 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+
 import '../../../core/formatters/display_formatters.dart';
 import '../../../entities/order/order_edit_data.dart';
 import '../../../entities/order/payment_type.dart';
 import '../../../entities/profile.dart';
+import '../../../l10n/app_localizations.dart';
 
 class OrderPdfGenerator {
   Future<Uint8List> generate(
+    BuildContext context,
     OrderEditData orderData,
     Profile profile,
     int primaryColorArgb,
   ) async {
+    // Capture as traduções antes dos awaits.
+    final l10n = AppLocalizations.of(context)!;
+
     final primaryColor = PdfColor.fromInt(primaryColorArgb);
     final order = orderData.order;
     final carrier = orderData.carrier;
@@ -39,18 +46,19 @@ class OrderPdfGenerator {
         : orderTotal;
 
     final paymentLabel = switch (order.paymentItem.paymentType) {
-      PaymentType.creditCard => 'Cartão de crédito',
-      PaymentType.cash => 'Dinheiro',
-      PaymentType.bankTransfer => 'Transferência bancária',
-      PaymentType.pix => 'Pix',
+      PaymentType.creditCard => l10n.paymentTypeCreditCard,
+      PaymentType.cash => l10n.paymentTypeCash,
+      PaymentType.bankTransfer => l10n.paymentTypeBankTransfer,
+      PaymentType.pix => l10n.paymentTypePix,
     };
+
     final paymentDescription = installments > 1
-        ? '$paymentLabel em ${installments}x de ${DisplayFormatters.formatMoney(installmentValue)}'
+        ? '$paymentLabel · ${l10n.paymentInstallmentUnit(installments.toString(), DisplayFormatters.formatMoney(installmentValue))}'
         : paymentLabel;
+
     final paymentNotes = order.paymentNotes?.trim() ?? '';
 
     pw.MemoryImage? logo;
-
     final imagePath = profile.imagePath;
 
     if (imagePath != null && imagePath.isNotEmpty) {
@@ -110,7 +118,6 @@ class OrderPdfGenerator {
                             ),
                     ),
                     pw.SizedBox(height: 10),
-
                     pw.Text(
                       profile.name,
                       style: pw.TextStyle(
@@ -142,7 +149,7 @@ class OrderPdfGenerator {
                   crossAxisAlignment: .end,
                   children: [
                     pw.Text(
-                      'PEDIDO',
+                      l10n.orderPdfHeading,
                       style: pw.TextStyle(
                         color: PdfColors.white,
                         fontSize: 14,
@@ -158,7 +165,9 @@ class OrderPdfGenerator {
                       ),
                     ),
                     pw.Text(
-                      'EMITIDO EM: ${DisplayFormatters.formatDate(order.createdAt)}',
+                      l10n.orderPdfIssuedAt(
+                        DisplayFormatters.formatDate(order.createdAt),
+                      ),
                       style: pw.TextStyle(
                         color: PdfColors.white,
                         fontSize: 14,
@@ -170,7 +179,6 @@ class OrderPdfGenerator {
               ],
             ),
           ),
-
           pw.Padding(
             padding: const pw.EdgeInsets.symmetric(
               horizontal: 32,
@@ -181,7 +189,7 @@ class OrderPdfGenerator {
               children: [
                 pw.Expanded(
                   child: _informationCard(
-                    title: 'CLIENTE',
+                    title: l10n.orderCustomer.toUpperCase(),
                     children: [
                       pw.Text(
                         customer.name,
@@ -191,7 +199,8 @@ class OrderPdfGenerator {
                         ),
                       ),
                       pw.Text(
-                        'CNPJ ${DisplayFormatters.formatCnpj(customer.cnpj)}',
+                        '${l10n.commomCnpj} '
+                        '${DisplayFormatters.formatCnpj(customer.cnpj)}',
                       ),
                       if (customer.phoneNumber?.trim().isNotEmpty ?? false)
                         pw.Text(customer.phoneNumber!.trim()),
@@ -203,19 +212,21 @@ class OrderPdfGenerator {
                 pw.SizedBox(width: 16),
                 pw.Expanded(
                   child: _informationCard(
-                    title: 'ENDEREÇO DE ENTREGA',
+                    title: l10n.orderDeliveryAddress.toUpperCase(),
                     children: [
                       pw.Text(
                         '${customer.street}, ${customer.number}',
                         style: pw.TextStyle(fontSize: 13),
                       ),
                       pw.Text(
-                        '${customer.city}/${customer.state} - CEP ${customer.zipCode}',
+                        '${customer.city}/${customer.state} - '
+                        'CEP ${customer.zipCode}',
                       ),
                       pw.SizedBox(height: 4),
-                      pw.Text('Transportadora: ${carrier.name}'),
+                      pw.Text('${l10n.orderCarrier}: ${carrier.name}'),
                       pw.Text(
-                        'Frete: ${DisplayFormatters.formatMoney(order.freight)}',
+                        '${l10n.orderPdfFreight}: '
+                        '${DisplayFormatters.formatMoney(order.freight)}',
                         style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
                       ),
                     ],
@@ -224,14 +235,19 @@ class OrderPdfGenerator {
               ],
             ),
           ),
-
           pw.Padding(
             padding: const pw.EdgeInsets.all(32),
             child: pw.ClipRRect(
               horizontalRadius: 8,
               verticalRadius: 8,
               child: pw.TableHelper.fromTextArray(
-                headers: ['Produto', 'Qtd.', 'Preço Un.', 'Desc.', 'Total'],
+                headers: [
+                  l10n.orderPdfProduct,
+                  l10n.orderPdfQuantity,
+                  l10n.orderPdfUnitPrice,
+                  l10n.productDiscount,
+                  l10n.orderTotal,
+                ],
                 data: order.items
                     .map(
                       (item) => [
@@ -265,9 +281,7 @@ class OrderPdfGenerator {
               ),
             ),
           ),
-
           pw.SizedBox(height: 20),
-
           pw.Padding(
             padding: const pw.EdgeInsets.symmetric(horizontal: 32),
             child: pw.Row(
@@ -275,13 +289,13 @@ class OrderPdfGenerator {
               children: [
                 pw.Expanded(
                   child: _informationCard(
-                    title: 'PAGAMENTO',
+                    title: l10n.orderPaymentType.toUpperCase(),
                     children: [
                       pw.Text(
                         paymentDescription,
                         style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
                       ),
-                      if (paymentNotes.isNotEmpty) ...[pw.Text(paymentNotes)],
+                      if (paymentNotes.isNotEmpty) pw.Text(paymentNotes),
                     ],
                   ),
                 ),
@@ -295,21 +309,21 @@ class OrderPdfGenerator {
                     child: pw.Column(
                       children: [
                         _summaryRow(
-                          'Subtotal dos produtos',
+                          l10n.orderSubtotalProducts,
                           DisplayFormatters.formatMoney(productsSubtotal),
                         ),
                         _summaryRow(
-                          'Descontos',
+                          l10n.orderDiscounts,
                           '- ${DisplayFormatters.formatMoney(discountsTotal)}',
                         ),
                         _summaryRow(
-                          'Taxa do pagamento',
+                          l10n.orderPaymentFee,
                           DisplayFormatters.formatMoney(
                             order.paymentItem.additionalFee,
                           ),
                         ),
                         _summaryRow(
-                          'Entrega',
+                          l10n.orderDelivery,
                           DisplayFormatters.formatMoney(order.freight),
                         ),
                         pw.Container(
@@ -329,7 +343,7 @@ class OrderPdfGenerator {
                                 pw.MainAxisAlignment.spaceBetween,
                             children: [
                               pw.Text(
-                                'Total',
+                                l10n.orderTotal,
                                 style: pw.TextStyle(color: PdfColors.white),
                               ),
                               pw.Text(

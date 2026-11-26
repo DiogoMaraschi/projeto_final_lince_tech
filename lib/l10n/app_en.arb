@@ -138,6 +138,19 @@
   "orderDiscounts": "Discounts",
   "orderDelivery": "Delivery",
   "orderPaymentFee": "Payment fee",
+  "orderPdfHeading": "ORDER",
+  "orderPdfIssuedAt": "ISSUED ON: {date}",
+  "orderPdfFreight": "Freight",
+  "orderPdfProduct": "Product",
+  "orderPdfQuantity": "Qty.",
+  "orderPdfUnitPrice": "Unit price",
+  "@orderPdfIssuedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orderTotal": "Total",
   "orderPaymentNotesTitle": "Payment notes",
   "orderNotesTitle": "Notes",

@@ -433,6 +433,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentFee => 'Payment fee';
 
   @override
+  String get orderPdfHeading => 'ORDER';
+
+  @override
+  String orderPdfIssuedAt(String date) {
+    return 'ISSUED ON: $date';
+  }
+
+  @override
+  String get orderPdfFreight => 'Freight';
+
+  @override
+  String get orderPdfProduct => 'Product';
+
+  @override
+  String get orderPdfQuantity => 'Qty.';
+
+  @override
+  String get orderPdfUnitPrice => 'Unit price';
+
+  @override
   String get orderTotal => 'Total';
 
   @override

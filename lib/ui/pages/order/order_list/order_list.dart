@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../entities/order/order.dart';
-import '../../../../entities/order/order_item.dart';
-import '../../../../entities/order/payment_type.dart';
-import '../../../../entities/product.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../main.dart';
 import '../../../controllers/order/order_list_controller.dart';
@@ -78,6 +74,7 @@ class _OrderListPage extends StatelessWidget {
                         final bytes = await controller.generatePdf(
                           orderSummary.id,
                           primaryColorArgb,
+                          context,
                         );
 
                         if (!context.mounted) return;
