@@ -19,6 +19,8 @@ class CarrierListController with ChangeNotifier {
 
   List<Carrier> get carriers => List.unmodifiable(_carriers);
 
+  String _searchQuery = '';
+
   Future<void> getAllCarriers() async {
     error = null;
     _isLoading = true;
@@ -42,5 +44,20 @@ class CarrierListController with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void search(String value) {
+    _searchQuery = value.trim().toLowerCase();
+    notifyListeners();
+  }
+
+  List<Carrier> get filteredCarriers {
+    if (_searchQuery.isEmpty) return carriers;
+
+    return _carriers.where((carrier) {
+      return carrier.name.toLowerCase().contains(_searchQuery) ||
+          carrier.legalName.toLowerCase().contains(_searchQuery) ||
+          carrier.cnpj.contains(_searchQuery);
+    }).toList();
   }
 }

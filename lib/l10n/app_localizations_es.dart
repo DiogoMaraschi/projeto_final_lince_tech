@@ -206,13 +206,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get customerListTitle => 'Clientes';
 
   @override
+  String get customerListSearchHint => 'Buscar por nombre, razón social o CNPJ';
+
+  @override
   String get customerChooseOption => 'Elige una opción';
 
   @override
   String get productListTitle => 'Productos';
 
   @override
+  String get productListSearchHint => 'Buscar por nombre, marca o código de barras';
+
+  @override
   String get carrierListTitle => 'Transportistas';
+
+  @override
+  String get carrierListSearchHint => 'Buscar por nombre, razón social o CNPJ';
 
   @override
   String get productListEmpty => 'No hay productos registrados';
@@ -222,6 +231,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get carrierListEmpty => 'No hay transportistas registrados';
+
+  @override
+  String get listSearchNoResults => 'No se encontraron resultados para esta búsqueda.';
 
   @override
   String get productDeleteConfirmationTitle => '¿Eliminar producto?';

@@ -60,8 +60,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productHintBarcode => '7891234567895';
 
   @override
-  String get productBarcodeInvalid =>
-      'Enter a valid 13-digit EAN-13 barcode.';
+  String get productBarcodeInvalid => 'Enter a valid 13-digit EAN-13 barcode.';
 
   @override
   String get barcodeScannerTitle => 'Scan barcode';
@@ -206,13 +205,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerListTitle => 'Customers';
 
   @override
+  String get customerListSearchHint => 'Search by name, legal name, or CNPJ';
+
+  @override
   String get customerChooseOption => 'Choose an option';
 
   @override
   String get productListTitle => 'Products';
 
   @override
+  String get productListSearchHint => 'Search by name, brand, or barcode';
+
+  @override
   String get carrierListTitle => 'Carriers';
+
+  @override
+  String get carrierListSearchHint => 'Search by name, legal name, or CNPJ';
 
   @override
   String get productListEmpty => 'No products registered';
@@ -222,6 +230,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carrierListEmpty => 'No carriers registered';
+
+  @override
+  String get listSearchNoResults => 'No results found for this search.';
 
   @override
   String get productDeleteConfirmationTitle => 'Delete product?';

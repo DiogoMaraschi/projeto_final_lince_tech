@@ -48,27 +48,43 @@ class _CarrierListPage extends StatelessWidget {
                 )
               : state.carriers.isEmpty
               ? Center(child: Text(l10n.carrierListEmpty))
-              : ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: state.carriers.length,
-                  itemBuilder: (context, index) {
-                    final carrier = state.carriers[index];
-                    return CarrierCard(
-                      carrier: carrier,
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                CarrierDetailsPage(carrier: carrier),
-                          ),
-                        );
-                        if (!context.mounted) return;
+              : Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: TextField(
+                        onChanged: state.search,
+                        decoration: InputDecoration(
+                          hintText: 'Buscar transportadora',
+                          prefixIcon: const Icon(Icons.search),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: state.filteredCarriers.length,
+                        itemBuilder: (context, index) {
+                          final carrier = state.filteredCarriers[index];
+                          return CarrierCard(
+                            carrier: carrier,
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      CarrierDetailsPage(carrier: carrier),
+                                ),
+                              );
+                              if (!context.mounted) return;
 
-                        await state.getAllCarriers();
-                      },
-                    );
-                  },
+                              await state.getAllCarriers();
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 ),
           floatingActionButton: FloatingActionButton(
             heroTag: null,
@@ -79,7 +95,7 @@ class _CarrierListPage extends StatelessWidget {
               );
               if (!context.mounted) return;
 
-              state.getAllCarriers();
+              await state.getAllCarriers();
             },
             backgroundColor: const Color(0xFF4F46E5),
             foregroundColor: Colors.white,

@@ -19,6 +19,8 @@ class ProductListController with ChangeNotifier {
 
   ProductListFailure? error;
 
+  String _searchQuery = '';
+
   Future<void> getAllProducts() async {
     error = null;
     _isLoading = true;
@@ -43,5 +45,20 @@ class ProductListController with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void search(String value) {
+    _searchQuery = value.trim().toLowerCase();
+    notifyListeners();
+  }
+
+  List<Product> get filteredProducts {
+    if (_searchQuery.isEmpty) return products;
+
+    return _products.where((product) {
+      return product.name.toLowerCase().contains(_searchQuery) ||
+          product.brand.toLowerCase().contains(_searchQuery) ||
+          product.barcode.contains(_searchQuery);
+    }).toList();
   }
 }

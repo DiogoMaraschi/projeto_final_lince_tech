@@ -490,6 +490,12 @@ abstract class AppLocalizations {
   /// **'Clientes'**
   String get customerListTitle;
 
+  /// No description provided for @customerListSearchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar por nome, razão social ou CNPJ'**
+  String get customerListSearchHint;
+
   /// No description provided for @customerChooseOption.
   ///
   /// In pt, this message translates to:
@@ -502,11 +508,23 @@ abstract class AppLocalizations {
   /// **'Produtos'**
   String get productListTitle;
 
+  /// No description provided for @productListSearchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar por nome, marca ou código de barras'**
+  String get productListSearchHint;
+
   /// No description provided for @carrierListTitle.
   ///
   /// In pt, this message translates to:
   /// **'Transportadoras'**
   String get carrierListTitle;
+
+  /// No description provided for @carrierListSearchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar por nome, razão social ou CNPJ'**
+  String get carrierListSearchHint;
 
   /// No description provided for @productListEmpty.
   ///
@@ -525,6 +543,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhuma transportadora cadastrada'**
   String get carrierListEmpty;
+
+  /// No description provided for @listSearchNoResults.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum resultado encontrado para esta busca.'**
+  String get listSearchNoResults;
 
   /// No description provided for @productDeleteConfirmationTitle.
   ///

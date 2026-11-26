@@ -18,6 +18,8 @@ class CustomerListController with ChangeNotifier {
 
   List<Customer> get customers => List.unmodifiable(_customers);
 
+  String _searchQuery = '';
+
   Future<void> getAllCustomers() async {
     error = null;
     _isLoading = true;
@@ -42,5 +44,20 @@ class CustomerListController with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void search(String value) {
+    _searchQuery = value.trim().toLowerCase();
+    notifyListeners();
+  }
+
+  List<Customer> get filteredCustomers {
+    if (_searchQuery.isEmpty) return customers;
+
+    return _customers.where((customer) {
+      return customer.name.toLowerCase().contains(_searchQuery) ||
+          customer.legalName.toLowerCase().contains(_searchQuery) ||
+          customer.cnpj.contains(_searchQuery);
+    }).toList();
   }
 }

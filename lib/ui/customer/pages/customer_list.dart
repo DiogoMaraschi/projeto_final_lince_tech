@@ -48,28 +48,44 @@ class _CustomerListPage extends StatelessWidget {
                 )
               : state.customers.isEmpty
               ? Center(child: Text(l10n.customerListEmpty))
-              : ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: state.customers.length,
-                  itemBuilder: (context, index) {
-                    final customer = state.customers[index];
-                    return CustomerCard(
-                      customer: customer,
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                CustomerDetailsPage(customer: customer),
-                          ),
-                        );
-                        if (!context.mounted) return;
+              : Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: TextField(
+                      onChanged: state.search,
+                      decoration: InputDecoration(
+                        hintText: 'Buscar cliente',
+                        prefixIcon: const Icon(Icons.search),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: state.filteredCustomers.length,
+                        itemBuilder: (context, index) {
+                          final customer = state.filteredCustomers[index];
+                          return CustomerCard(
+                            customer: customer,
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      CustomerDetailsPage(customer: customer),
+                                ),
+                              );
+                              if (!context.mounted) return;
 
-                        await state.getAllCustomers();
-                      },
-                    );
-                  },
-                ),
+                              await state.getAllCustomers();
+                            },
+                          );
+                        },
+                      ),
+                  ),
+                ],
+              ),
           floatingActionButton: FloatingActionButton(
             onPressed: () async {
               await Navigator.push(

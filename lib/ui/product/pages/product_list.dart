@@ -48,28 +48,44 @@ class _ProductListPage extends StatelessWidget {
                 )
               : state.products.isEmpty
               ? Center(child: Text(l10n.productListEmpty))
-              : ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: state.products.length,
-                  itemBuilder: (context, index) {
-                    final product = state.products[index];
-                    return ProductCard(
-                      product: product,
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                ProductDetailsPage(product: product),
-                          ),
-                        );
-                        if (!context.mounted) return;
+              : Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: TextField(
+                      onChanged: state.search,
+                      decoration: InputDecoration(
+                        hintText: 'Buscar produto',
+                        prefixIcon: const Icon(Icons.search),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: state.filteredProducts.length,
+                        itemBuilder: (context, index) {
+                          final product = state.filteredProducts[index];
+                          return ProductCard(
+                            product: product,
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      ProductDetailsPage(product: product),
+                                ),
+                              );
+                              if (!context.mounted) return;
 
-                        await state.getAllProducts();
-                      },
-                    );
-                  },
-                ),
+                              await state.getAllProducts();
+                            },
+                          );
+                        },
+                      ),
+                  ),
+                ],
+              ),
           floatingActionButton: FloatingActionButton(
             heroTag: null,
             onPressed: () async {
