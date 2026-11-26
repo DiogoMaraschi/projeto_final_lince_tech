@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
+import '../../../../../entities/order/order_item.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../controllers/order/order_details_controller.dart';
 import '../../../../controllers/product/product_list_controller.dart';
 import 'package:provider/provider.dart';
 
-Future<void> showProductModal(BuildContext context) async {
+Future<void> showProductModal(
+  BuildContext context, {
+  required List<OrderItem> selectedItems,
+}) async {
   final colors = Theme.of(context).colorScheme;
   final height = MediaQuery.sizeOf(context).height;
 
   final productController = context.read<ProductListController>();
   final productFuture = productController.getAllProducts();
 
-  Map<int, int> selectedQuantitiesInModal = <int, int>{};
+  final selectedQuantitiesInModal = <int, int>{
+    for (final item in selectedItems)
+      if (item.product.id != null) item.product.id!: item.quantity,
+  };
 
   final selectedQuantitiesMap = await showModalBottomSheet<Map<int, int>>(
     context: context,
