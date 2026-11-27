@@ -16,13 +16,16 @@ import 'order_failure.dart';
 abstract class OrderRepository {
   Future<Either<OrderFailure, int>> insert(Order order);
 
-  Future<Either<OrderSummaryFailure, List<OrderSummary>>> getAllOrderSummaries();
+  Future<Either<OrderSummaryFailure, List<OrderSummary>>>
+  getAllOrderSummaries();
 
   Future<OrderEditData?> getOrderForEditing(int orderId);
 
   Future<Either<OrderFailure, int>> update(int orderId, Order order);
 
   Future<int> softDelete(int orderId);
+
+  Future<Either<OrderDeliveryFailure, int>> makeOrderDelivered(int id);
 }
 
 class OrderRepositoryImpl implements OrderRepository {
@@ -68,6 +71,8 @@ class OrderRepositoryImpl implements OrderRepository {
       o.payment_method,
       o.installments,
       o.created_at,
+      o.delivered_at,
+      o.estimated_delivery_at,
       COUNT(oi.id) AS products_count,
       COALESCE(
         SUM(oi.unit_price * oi.quantity - oi.discount_amount),
@@ -78,19 +83,11 @@ class OrderRepositoryImpl implements OrderRepository {
     LEFT JOIN order_items oi ON oi.order_id = o.id
     WHERE o.deleted_at IS NULL
     GROUP BY
-      o.id,
-      c.name,
-      o.payment_method,
-      o.installments,
-      o.created_at,
-      o.freight,
-       o.additional_fee
+      o.id
     ORDER BY o.created_at DESC, o.id DESC
   ''');
 
-      return Right(rows
-          .map<OrderSummary>(OrderSummaryModel.fromMap)
-          .toList());
+      return Right(rows.map<OrderSummary>(OrderSummaryModel.fromMap).toList());
     } on DatabaseException {
       return const Left(OrderSummaryFailure.orderSummariesLoadFailed);
     }
@@ -227,5 +224,39 @@ class OrderRepositoryImpl implements OrderRepository {
       where: 'id = ? AND deleted_at IS NULL',
       whereArgs: [orderId],
     );
+  }
+
+  @override
+  Future<Either<OrderDeliveryFailure, int>> makeOrderDelivered(int id) async {
+    try {
+      final conn = await databaseHelper.database;
+
+      final rowsUpdated = await conn.update(
+        tableName,
+        {'delivered_at': DateTime.now().toIso8601String()},
+        where: 'id = ? AND delivered_at IS NULL AND deleted_at IS NULL',
+        whereArgs: [id],
+      );
+
+      if (rowsUpdated > 0) {
+        return Right(rowsUpdated);
+      }
+
+      final existingOrder = await conn.query(
+        tableName,
+        columns: ['id'],
+        where: 'id = ? AND deleted_at IS NULL',
+        whereArgs: [id],
+      );
+
+      if (existingOrder.isEmpty) {
+        return const Left(OrderDeliveryFailure.orderNotFound);
+      }
+
+      return const Left(OrderDeliveryFailure.alreadyDelivered);
+
+    } on DatabaseException {
+      return const Left(OrderDeliveryFailure.saveFailed);
+    }
   }
 }

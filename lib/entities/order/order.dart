@@ -10,6 +10,8 @@ class Order {
   final String? paymentNotes;
   final String? generalNotes;
   final String createdAt;
+  final String? deliveredAt;
+  final String? estimatedDeliveredAt;
   final List<OrderItem> items;
 
   Order({
@@ -22,5 +24,7 @@ class Order {
     this.generalNotes,
     required this.createdAt,
     required this.items,
+    this.deliveredAt,
+    this.estimatedDeliveredAt,
   });
 }

@@ -215,7 +215,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get productListTitle => 'Produtos';
 
   @override
-  String get productListSearchHint => 'Buscar por nome, marca ou código de barras';
+  String get productListSearchHint =>
+      'Buscar por nome, marca ou código de barras';
 
   @override
   String get carrierListTitle => 'Transportadoras';
@@ -233,7 +234,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get carrierListEmpty => 'Nenhuma transportadora cadastrada';
 
   @override
-  String get listSearchNoResults => 'Nenhum resultado encontrado para esta busca.';
+  String get listSearchNoResults =>
+      'Nenhum resultado encontrado para esta busca.';
 
   @override
   String get productDeleteConfirmationTitle => 'Excluir produto?';
@@ -301,6 +303,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get productHintPrice => 'Ex: 49,90';
+
+  @override
+  String get orderPending => 'Pendente';
+
+  @override
+  String get orderDelivered => 'Entregue';
 
   @override
   String get orderListTitle => 'Pedidos';
@@ -528,6 +536,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get orderNotFound =>
       'O pedido não foi encontrado. Atualize a lista e tente novamente.';
+
+  @override
+  String get orderDeliverySaveFailed =>
+      'Não foi possível marcar o pedido como entregue.';
+
+  @override
+  String get orderDeliveryOrderNotFound =>
+      'O pedido não foi encontrado. Atualize a lista e tente novamente.';
+
+  @override
+  String get orderAlreadyDelivered =>
+      'Este pedido já foi marcado como entregue.';
 
   @override
   String get orderEdit => 'Editar pedido';

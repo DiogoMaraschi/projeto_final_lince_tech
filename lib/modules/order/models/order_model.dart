@@ -15,6 +15,8 @@ class OrderModel extends Order {
     super.generalNotes,
     required super.createdAt,
     required super.items,
+    super.deliveredAt,
+    super.estimatedDeliveredAt,
     this.deletedAt,
   });
 
@@ -39,6 +41,8 @@ class OrderModel extends Order {
       createdAt: orderMap['created_at'] as String,
       deletedAt: orderMap['deleted_at'] as String?,
       items: items,
+      deliveredAt: orderMap['delivered_at'] as String?,
+      estimatedDeliveredAt: orderMap['estimated_delivery_at'] as String?,
     );
   }
 
@@ -53,10 +57,12 @@ class OrderModel extends Order {
       generalNotes: order.generalNotes,
       createdAt: order.createdAt,
       items: order.items,
+      deliveredAt: order.deliveredAt,
+      estimatedDeliveredAt: order.estimatedDeliveredAt,
     );
   }
 
-  Map<String, dynamic> toMap(){
+  Map<String, dynamic> toMap() {
     return {
       'id': id,
       'customer_id': customerId,
@@ -68,6 +74,8 @@ class OrderModel extends Order {
       'payment_notes': paymentNotes,
       'general_notes': generalNotes,
       'created_at': createdAt,
+      'estimated_delivery_at': estimatedDeliveredAt,
+      'delivered_at': deliveredAt,
     };
   }
 }

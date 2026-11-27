@@ -115,6 +115,9 @@ class DatabaseHelper {
         general_notes TEXT,
         created_at TEXT NOT NULL,
         deleted_at TEXT,
+        delivered_at TEXT,
+        estimated_delivery_at TEXT,
+        
 
         FOREIGN KEY (customer_id)
           REFERENCES customers(id),

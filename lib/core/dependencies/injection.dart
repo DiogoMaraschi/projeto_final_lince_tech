@@ -24,6 +24,7 @@ import '../../modules/order/usecases/generate_order_pdf_usecase.dart';
 import '../../modules/order/usecases/get_all_order_summaries_usecase.dart';
 import '../../modules/order/usecases/get_installments_usecase.dart';
 import '../../modules/order/usecases/get_order_for_editing_usecase.dart';
+import '../../modules/order/usecases/make_order_delivered_usacase.dart';
 import '../../modules/order/usecases/update_order_usecase.dart';
 import '../../modules/product/repository.dart';
 import '../../modules/address/usecases/get_address_by_zipcode.dart';
@@ -82,13 +83,14 @@ class Injection {
   late final UpdateOrderUsecase updateOrderUsecase;
   late final DeleteOrderUsecase deleteOrderUsecase;
   late final GenerateOrderPdfUsecase generateOrderPdfUsecase;
+  late final MakeOrderDeliveredUsacase makeOrderDeliveredUsacase;
 
   late final PreferencesService preferencesService;
 
   Future<void> inicialize() async {
     //DATABASE
     final database = DatabaseHelper();
-     // await database.resetDatabase();
+     await database.resetDatabase();
 
     //SHARED PREFERENCE
     final preferences = await SharedPreferences.getInstance();
@@ -190,6 +192,9 @@ class Injection {
     deleteOrderUsecase = DeleteOrderUsecase(repository: orderRepository);
     generateOrderPdfUsecase = GenerateOrderPdfUsecase(
       generator: orderPdfGenerator,
+    );
+    makeOrderDeliveredUsacase = MakeOrderDeliveredUsacase(
+      repository: orderRepository,
     );
   }
 }

@@ -676,6 +676,18 @@ abstract class AppLocalizations {
   /// **'Ex: 49,90'**
   String get productHintPrice;
 
+  /// No description provided for @orderPending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pendente'**
+  String get orderPending;
+
+  /// No description provided for @orderDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entregue'**
+  String get orderDelivered;
+
   /// No description provided for @orderListTitle.
   ///
   /// In pt, this message translates to:
@@ -1107,6 +1119,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O pedido não foi encontrado. Atualize a lista e tente novamente.'**
   String get orderNotFound;
+
+  /// No description provided for @orderDeliverySaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível marcar o pedido como entregue.'**
+  String get orderDeliverySaveFailed;
+
+  /// No description provided for @orderDeliveryOrderNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'O pedido não foi encontrado. Atualize a lista e tente novamente.'**
+  String get orderDeliveryOrderNotFound;
+
+  /// No description provided for @orderAlreadyDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este pedido já foi marcado como entregue.'**
+  String get orderAlreadyDelivered;
 
   /// No description provided for @orderEdit.
   ///

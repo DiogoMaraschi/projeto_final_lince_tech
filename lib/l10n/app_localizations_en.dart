@@ -301,6 +301,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productHintPrice => 'E.g.: 49,90';
 
   @override
+  String get orderPending => 'Pending';
+
+  @override
+  String get orderDelivered => 'Delivered';
+
+  @override
   String get orderListTitle => 'Orders';
 
   @override
@@ -524,6 +530,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderNotFound =>
       'The order was not found. Refresh the list and try again.';
+
+  @override
+  String get orderDeliverySaveFailed =>
+      'Could not mark the order as delivered.';
+
+  @override
+  String get orderDeliveryOrderNotFound =>
+      'The order was not found. Refresh the list and try again.';
+
+  @override
+  String get orderAlreadyDelivered =>
+      'This order has already been marked as delivered.';
 
   @override
   String get orderEdit => 'Edit order';

@@ -7,3 +7,5 @@ enum OrderFailure {
 }
 
 enum OrderSummaryFailure { orderSummariesLoadFailed }
+
+enum OrderDeliveryFailure { saveFailed, orderNotFound, alreadyDelivered }

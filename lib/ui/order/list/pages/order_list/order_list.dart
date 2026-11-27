@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../../main.dart';
+import '../../../../../modules/order/order_failure.dart';
+import '../../../../shared/widgets/error_dialog.dart';
 import '../../../details/pages/order_details.dart';
 import '../../order_list_controller.dart';
 import '../pdf/order_pdf_preview.dart';
@@ -19,6 +21,7 @@ class OrderListPage extends StatelessWidget {
         getOrderForEditingUsecase: injection.getOrderForEditingUsecase,
         generateOrderPdfUsecase: injection.generateOrderPdfUsecase,
         getProfileUsecase: injection.getProfileUsecase,
+        makeOrderDeliveredUsacase: injection.makeOrderDeliveredUsacase,
       )..getAllOrderSummary(),
       child: const _OrderListPage(),
     );
@@ -35,12 +38,10 @@ class _OrderListPage extends StatelessWidget {
         final l10n = AppLocalizations.of(context)!;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(l10n.orderListTitle),
-          ),
+          appBar: AppBar(title: Text(l10n.orderListTitle)),
           body: controller.isLoading
               ? Center(child: CircularProgressIndicator())
-              : controller.error != null
+              : controller.orderError != null
               ? Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -100,6 +101,29 @@ class _OrderListPage extends StatelessWidget {
                         if (!context.mounted) return;
 
                         await controller.getAllOrderSummary();
+                      },
+                      onMarkAsDelivered: () async {
+                        final saved = await controller.makeOrderDelivered(
+                          orderSummary.id,
+                        );
+
+                        if (!context.mounted) return;
+
+                        if (saved) {
+                          await controller.getAllOrderSummary();
+                        } else {
+                          final message = switch (controller.deliveryError) {
+                            null => l10n.orderDeliverySaveFailed,
+                            OrderDeliveryFailure.saveFailed =>
+                              l10n.orderDeliverySaveFailed,
+                            OrderDeliveryFailure.orderNotFound =>
+                              l10n.orderDeliveryOrderNotFound,
+                            OrderDeliveryFailure.alreadyDelivered =>
+                              l10n.orderAlreadyDelivered,
+                          };
+
+                          await showErrorDialog(context, message: message);
+                        }
                       },
                     );
                   },

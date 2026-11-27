@@ -7,7 +7,6 @@ import '../../../modules/product/product_failure.dart';
 import '../../../modules/product/usecases/create_product_usecase.dart';
 import '../../../modules/product/usecases/delete_product_usecase.dart';
 import '../../../modules/product/usecases/update_product_usecase.dart';
-import '../../formatters/input_formatters.dart';
 
 class ProductController with ChangeNotifier {
   Product? _productReceived;
