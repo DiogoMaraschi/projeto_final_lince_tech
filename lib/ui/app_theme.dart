@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppTheme {
   AppTheme._();
 
-  static const Color primaryColor = Colors.indigoAccent;
+  static const Color primaryColor = Colors.green;
   static const Color hintColor = Colors.grey;
   static const Color labelColor = Colors.grey;
   static const Color borderColor = Colors.grey;
@@ -46,6 +46,9 @@ class AppTheme {
         side: BorderSide(color: lightColorScheme.outlineVariant),
       ),
     ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(backgroundColor: lightColorScheme.primary),
+    ),
   );
 
   static final ThemeData dark = ThemeData(
@@ -58,6 +61,9 @@ class AppTheme {
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: darkColorScheme.outlineVariant),
       ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(backgroundColor: darkColorScheme.primary),
     ),
   );
 }

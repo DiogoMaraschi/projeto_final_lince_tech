@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
+import 'dashboard/dashboard_page.dart';
 import 'order/list/pages/order_list/order_list.dart';
 import 'profile/pages/profile.dart';
 import 'records_page.dart';
 
-class MainNavigationPage extends StatefulWidget {
-  const MainNavigationPage({super.key});
+class NavigationPage extends StatefulWidget {
+  const NavigationPage({super.key});
 
   @override
-  State<MainNavigationPage> createState() => _MainNavigationPage();
+  State<NavigationPage> createState() => _NavigationPage();
 }
 
-class _MainNavigationPage extends State<MainNavigationPage> {
+class _NavigationPage extends State<NavigationPage> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [
-    RecordsPage(),
+    DashboardPage(),
     OrderListPage(),
     RecordsPage(),
     ProfilePage(),
