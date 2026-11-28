@@ -12,6 +12,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Business Management';
 
   @override
+  String get dashboardTitle => 'Dashboard';
+
+  @override
+  String get dashboardViewPage => 'View page';
+
+  @override
+  String get dashboardViewList => 'View list';
+
+  @override
+  String get dashboardMonthlySummary => 'Monthly summary';
+
+  @override
+  String get dashboardDeliveredOrders => 'Delivered';
+
+  @override
+  String get dashboardPendingOrders => 'Pending';
+
+  @override
+  String get dashboardEstimatedRevenue => 'Estimated revenue';
+
+  @override
   String get commonSave => 'Save';
 
   @override

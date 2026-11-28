@@ -5,6 +5,8 @@ import '../../modules/address/datasources/geocoding_datasource.dart';
 import '../../modules/address/usecases/get_location_by_address_usecase.dart';
 import '../../modules/carrier/usecases/get_carrier_by_id_usecase.dart';
 import '../../modules/customer/usecases/get_customer_by_id_usecase.dart';
+import '../../modules/dashboard/repository.dart';
+import '../../modules/dashboard/usecases/get_all_dashboard_summary_usecase.dart';
 import '../../modules/imagePicker/datasources/camera_datasource.dart';
 import '../../modules/cnpj/datasources/cnpj_api_datasource.dart';
 import '../../modules/address/datasources/viacep_api_datasource.dart';
@@ -84,13 +86,14 @@ class Injection {
   late final DeleteOrderUsecase deleteOrderUsecase;
   late final GenerateOrderPdfUsecase generateOrderPdfUsecase;
   late final MakeOrderDeliveredUsacase makeOrderDeliveredUsacase;
+  late final GetAllDashboardSummaryUsecase getAllDashboardSummaryUsecase;
 
   late final PreferencesService preferencesService;
 
   Future<void> inicialize() async {
     //DATABASE
     final database = DatabaseHelper();
-     await database.resetDatabase();
+    await database.resetDatabase();
 
     //SHARED PREFERENCE
     final preferences = await SharedPreferences.getInstance();
@@ -125,6 +128,9 @@ class Injection {
       routesDatasource: routesDatasource,
     );
     final orderRepository = OrderRepositoryImpl(databaseHelper: database);
+    final dashboardRepository = DashboardRepositoryImpl(
+      databaseHelper: database,
+    );
 
     //SERVICES
     final orderPdfGenerator = OrderPdfGenerator();
@@ -195,6 +201,9 @@ class Injection {
     );
     makeOrderDeliveredUsacase = MakeOrderDeliveredUsacase(
       repository: orderRepository,
+    );
+    getAllDashboardSummaryUsecase = GetAllDashboardSummaryUsecase(
+      repository: dashboardRepository,
     );
   }
 }

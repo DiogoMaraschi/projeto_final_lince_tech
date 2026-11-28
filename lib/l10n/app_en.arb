@@ -1,5 +1,12 @@
 {
   "appName": "Business Management",
+  "dashboardTitle": "Dashboard",
+  "dashboardViewPage": "View page",
+  "dashboardViewList": "View list",
+  "dashboardMonthlySummary": "Monthly summary",
+  "dashboardDeliveredOrders": "Delivered",
+  "dashboardPendingOrders": "Pending",
+  "dashboardEstimatedRevenue": "Estimated revenue",
   "commonSave": "Save",
   "commonCancel": "Cancel",
   "commonDelete": "Delete",

@@ -19,9 +19,9 @@ class CarouselItem extends StatelessWidget {
     return InkWell(
       onTap: onPressed,
       child: SizedBox(
-        width: 200,
+        width: 220,
         child: Card(
-          margin: EdgeInsets.zero,
+          margin: const EdgeInsets.only(right: 10),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(

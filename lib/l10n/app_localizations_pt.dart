@@ -12,6 +12,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appName => 'Gestão Comercial';
 
   @override
+  String get dashboardTitle => 'Painel';
+
+  @override
+  String get dashboardViewPage => 'Ver página';
+
+  @override
+  String get dashboardViewList => 'Ver lista';
+
+  @override
+  String get dashboardMonthlySummary => 'Resumo do mês';
+
+  @override
+  String get dashboardDeliveredOrders => 'Entregues';
+
+  @override
+  String get dashboardPendingOrders => 'Pendentes';
+
+  @override
+  String get dashboardEstimatedRevenue => 'Faturamento estimado';
+
+  @override
   String get commonSave => 'Salvar';
 
   @override

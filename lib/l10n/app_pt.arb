@@ -1,5 +1,12 @@
 {
   "appName": "Gestão Comercial",
+  "dashboardTitle": "Painel",
+  "dashboardViewPage": "Ver página",
+  "dashboardViewList": "Ver lista",
+  "dashboardMonthlySummary": "Resumo do mês",
+  "dashboardDeliveredOrders": "Entregues",
+  "dashboardPendingOrders": "Pendentes",
+  "dashboardEstimatedRevenue": "Faturamento estimado",
   "commonSave": "Salvar",
   "commonCancel": "Cancelar",
   "commonDelete": "Excluir",

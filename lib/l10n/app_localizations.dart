@@ -106,6 +106,48 @@ abstract class AppLocalizations {
   /// **'Gestão Comercial'**
   String get appName;
 
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Painel'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardViewPage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver página'**
+  String get dashboardViewPage;
+
+  /// No description provided for @dashboardViewList.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver lista'**
+  String get dashboardViewList;
+
+  /// No description provided for @dashboardMonthlySummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resumo do mês'**
+  String get dashboardMonthlySummary;
+
+  /// No description provided for @dashboardDeliveredOrders.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entregues'**
+  String get dashboardDeliveredOrders;
+
+  /// No description provided for @dashboardPendingOrders.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pendentes'**
+  String get dashboardPendingOrders;
+
+  /// No description provided for @dashboardEstimatedRevenue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faturamento estimado'**
+  String get dashboardEstimatedRevenue;
+
   /// No description provided for @commonSave.
   ///
   /// In pt, this message translates to:

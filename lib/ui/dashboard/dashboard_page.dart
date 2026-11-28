@@ -2,9 +2,12 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/formatters/display_formatters.dart';
 import '../../l10n/app_localizations.dart';
+import '../../main.dart';
 import 'dashboard_controller.dart';
 import 'widgets/carousel_item.dart';
+import 'widgets/dashboard_card_item.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({
@@ -23,21 +26,15 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPage extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => DashboardController(),
-      child: _DashboardView(
-        onOpenRecord: widget.onOpenRecord,
-        onOpenPage: widget.onOpenPage,
-      ),
+    return _DashboardView(
+      onOpenRecord: widget.onOpenRecord,
+      onOpenPage: widget.onOpenPage,
     );
   }
 }
 
 class _DashboardView extends StatelessWidget {
-  const _DashboardView({
-    required this.onOpenRecord,
-    required this.onOpenPage,
-  });
+  const _DashboardView({required this.onOpenRecord, required this.onOpenPage});
 
   final ValueChanged<int> onOpenRecord;
   final ValueChanged<int> onOpenPage;
@@ -49,89 +46,148 @@ class _DashboardView extends StatelessWidget {
     return Consumer<DashboardController>(
       builder: (context, controller, child) {
         return Scaffold(
-          appBar: AppBar(title: const Text('Dashboard')),
+          appBar: AppBar(title: Text(l10n.dashboardTitle)),
           body: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Center(
-              child: Column(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 68,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  height: 68,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      onPressed: () {},
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Icon(Icons.add, size: 32),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.orderTitleNew,
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w600,
-                            ),
+                    ),
+                    onPressed: () {},
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(Icons.add, size: 32),
+                        const SizedBox(width: 8),
+                        Text(
+                          l10n.orderTitleNew,
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w600,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                  SizedBox(height: 20),
-                  CarouselSlider(
-                    items: [
-                      CarouselItem(
-                        title: 'Perfil',
-                        subtitle: 'Ver Página',
-                        icon: Icons.storefront_outlined,
-                        onPressed: () => onOpenPage(3),
-                      ),
-                      CarouselItem(
-                        title: 'Produtos',
-                        subtitle: 'Ver Lista',
-                        icon: Icons.inventory_2_outlined,
-                        onPressed: () => onOpenRecord(0),
-                      ),
+                ),
+                SizedBox(height: 20),
+                CarouselSlider(
+                  items: [
+                    CarouselItem(
+                      title: l10n.profileTitle,
+                      subtitle: l10n.dashboardViewPage,
+                      icon: Icons.storefront_outlined,
+                      onPressed: () => onOpenPage(3),
+                    ),
+                    CarouselItem(
+                      title: l10n.productListTitle,
+                      subtitle: l10n.dashboardViewList,
+                      icon: Icons.inventory_2_outlined,
+                      onPressed: () => onOpenRecord(0),
+                    ),
 
-                      CarouselItem(
-                        title: 'Clientes',
-                        subtitle: 'Ver Lista',
-                        icon: Icons.people_outline,
-                        onPressed: () => onOpenRecord(1),
-                      ),
-                      CarouselItem(
-                        title: 'Pedidos',
-                        subtitle: 'Ver Lista',
-                        icon: Icons.receipt_long_outlined,
-                        onPressed: () => onOpenPage(1),
-                      ),
-                      CarouselItem(
-                        title: 'Transportadoras',
-                        subtitle: 'Ver Lista',
-                        icon: Icons.local_shipping_outlined,
-                        onPressed: () => onOpenRecord(2),
-                      ),
-                    ],
-                    options: CarouselOptions(
-                      autoPlay: true,
-                      autoPlayAnimationDuration: const Duration(
-                        milliseconds: 800,
-                      ),
-                      height: 150,
-                      viewportFraction: 0.65,
-                      autoPlayCurve: Curves.easeInOutBack,
-                      padEnds: false,
-                      aspectRatio: 1,
-                      autoPlayInterval: const Duration(milliseconds: 2200),
+                    CarouselItem(
+                      title: l10n.customerListTitle,
+                      subtitle: l10n.dashboardViewList,
+                      icon: Icons.people_outline,
+                      onPressed: () => onOpenRecord(1),
+                    ),
+                    CarouselItem(
+                      title: l10n.orderListTitle,
+                      subtitle: l10n.dashboardViewList,
+                      icon: Icons.receipt_long_outlined,
+                      onPressed: () => onOpenPage(1),
+                    ),
+                    CarouselItem(
+                      title: l10n.carrierListTitle,
+                      subtitle: l10n.dashboardViewList,
+                      icon: Icons.local_shipping_outlined,
+                      onPressed: () => onOpenRecord(2),
+                    ),
+                  ],
+                  options: CarouselOptions(
+                    autoPlay: true,
+                    autoPlayAnimationDuration: const Duration(
+                      milliseconds: 800,
+                    ),
+                    height: 150,
+                    viewportFraction: 0.53,
+                    autoPlayCurve: Curves.easeInOutBack,
+                    padEnds: false,
+                    aspectRatio: 1,
+                    autoPlayInterval: const Duration(milliseconds: 2200),
+                    disableCenter: true,
+                  ),
+                ),
+
+                SizedBox(height: 20),
+
+                Container(
+                  height: 44,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      l10n.dashboardMonthlySummary,
+                      style: TextStyle(fontSize: 18, fontWeight: .w700),
                     ),
                   ),
-                ],
-              ),
+                ),
+
+                Consumer<DashboardController>(
+                  builder: (context, controller, child) {
+                    final ordersRemaing =
+                        controller
+                            .dashboardSummary
+                            ?.ordersToDeliveryThisMonth ??
+                        0;
+                    final ordersDelivered =
+                        controller.dashboardSummary?.ordersDeliveredThisMonth ??
+                        0;
+                    final estimatedRevenue =
+                        controller.dashboardSummary?.estimatedRevenue ?? 0;
+
+                    return controller.isLoading
+                        ? Center(child: CircularProgressIndicator())
+                        : Row(
+                            children: [
+                              Expanded(
+                                flex: 1,
+                                child: DashboardCardItem(
+                                  title: ordersDelivered.toString(),
+                                  subtitle: l10n.dashboardDeliveredOrders,
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Expanded(
+                                flex: 1,
+                                child: DashboardCardItem(
+                                  title: ordersRemaing.toString(),
+                                  subtitle: l10n.dashboardPendingOrders,
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Expanded(
+                                flex: 2,
+                                child: DashboardCardItem(
+                                  title: DisplayFormatters.formatMoney(
+                                    estimatedRevenue,
+                                  ),
+                                  subtitle: l10n.dashboardEstimatedRevenue,
+                                ),
+                              ),
+                            ],
+                          );
+                  },
+                ),
+              ],
             ),
           ),
         );
