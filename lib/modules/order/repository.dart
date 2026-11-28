@@ -189,7 +189,7 @@ class OrderRepositoryImpl implements OrderRepository {
         final updatedRows = await txn.update(
           'orders',
           orderModel.toMap(),
-          where: 'id = ? AND deleted_at IS NULL',
+          where: 'id = ? AND deleted_at IS NULL AND delivered_at IS NULL',
           whereArgs: [orderId],
         );
 

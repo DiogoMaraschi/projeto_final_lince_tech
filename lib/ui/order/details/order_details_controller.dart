@@ -73,6 +73,25 @@ class OrderDetailsController with ChangeNotifier {
   OrderFailure? orderError;
   ProfileFailure? profileError;
 
+  DateTime? _estimatedDeliveryAt;
+  DateTime? _deliveredAt;
+
+  DateTime? get estimatedDeliveryAt => _estimatedDeliveryAt;
+
+  DateTime? get deliveredAt => _deliveredAt;
+
+  bool get isDelivered => _deliveredAt != null;
+
+  set setEstimatedDeliveryAt(DateTime? value) {
+    _estimatedDeliveryAt = value;
+    notifyListeners();
+  }
+
+  set setDeliveredAt(DateTime? value) {
+    _deliveredAt = value;
+    notifyListeners();
+  }
+
   double? get deliveryValue => _deliveryValue;
 
   GoogleMapController? _mapController;
@@ -103,11 +122,8 @@ class OrderDetailsController with ChangeNotifier {
   double get _orderBaseTotal => productsTotal + (_deliveryValue ?? 0);
 
   bool _isLoading = false;
-  String? _errorMessage;
 
   bool get isLoading => _isLoading;
-
-  String? get errorMessage => _errorMessage;
 
   bool get isEditing => _orderId != null;
 
@@ -344,7 +360,8 @@ class OrderDetailsController with ChangeNotifier {
     if (_selectedCustomer == null ||
         _selectedProducts.isEmpty ||
         _selectedCarrier == null ||
-        _selectedPaymentItem == null) {
+        _selectedPaymentItem == null ||
+        _estimatedDeliveryAt == null) {
       return false;
     }
     return true;
@@ -358,9 +375,16 @@ class OrderDetailsController with ChangeNotifier {
 
     final freight = _deliveryValue;
 
+    if (isDelivered) {
+      orderError = OrderFailure.cannotEditDeliveredOrder;
+      notifyListeners();
+      return false;
+    }
+
     if (customer?.id == null ||
         carrier?.id == null ||
         selectedPaymentItem == null ||
+        estimatedDeliveryAt == null ||
         products.isEmpty) {
       orderError = OrderFailure.invalidOrder;
       notifyListeners();
@@ -387,6 +411,7 @@ class OrderDetailsController with ChangeNotifier {
       generalNotes: generalNotesController.text,
       createdAt: _createdAt ?? DateTime.now().toString(),
       items: products,
+      estimatedDeliveredAt: _estimatedDeliveryAt.toString(),
     );
 
     try {
@@ -416,7 +441,6 @@ class OrderDetailsController with ChangeNotifier {
 
   void _inicializeForEditing(int orderId) async {
     _isLoading = true;
-    _errorMessage = null;
     notifyListeners();
 
     try {
@@ -446,6 +470,12 @@ class OrderDetailsController with ChangeNotifier {
       _selectedPaymentItem = order.paymentItem;
       _deliveryValue = order.freight;
       _createdAt = order.createdAt;
+      _estimatedDeliveryAt = order.estimatedDeliveredAt != null
+          ? DateTime.tryParse(order.estimatedDeliveredAt!)
+          : null;
+      _deliveredAt = order.deliveredAt != null
+          ? DateTime.tryParse(order.deliveredAt!)
+          : null;
 
       paymentNotesController.text = order.paymentNotes ?? '';
       generalNotesController.text = order.generalNotes ?? '';

@@ -4,6 +4,7 @@ enum OrderFailure {
   invalidOrder,
   saveFailed,
   orderNotFound,
+  cannotEditDeliveredOrder
 }
 
 enum OrderSummaryFailure { orderSummariesLoadFailed }

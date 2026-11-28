@@ -523,6 +523,110 @@ class _OrderDetailsPage extends StatelessWidget {
 
                       const SizedBox(height: 15),
 
+                      Consumer<OrderDetailsController>(
+                        builder: (context, controller, child) {
+                          final estimatedDeliveryAt =
+                              controller.estimatedDeliveryAt;
+                          final deliveredAt = controller.deliveredAt;
+
+                          final dateFromController = deliveredAt != null
+                              ? DisplayFormatters.formatDateToDate(deliveredAt)
+                              : estimatedDeliveryAt != null
+                              ? DisplayFormatters.formatDateToDate(
+                                  estimatedDeliveryAt,
+                                )
+                              : null;
+
+                          final title = controller.deliveredAt != null
+                              ? l10n.orderDeliveryDate
+                              : l10n.orderEstimatedDeliveryDate;
+
+                          return Column(
+                            children: [
+                              Container(
+                                height: 44,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    title,
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: .w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Material(
+                                color: colors.surfaceContainer,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusGeometry.circular(
+                                    16,
+                                  ),
+                                  side: BorderSide(color: Colors.white12),
+                                ),
+                                child: InkWell(
+                                  onTap: () async {
+                                    final today = DateUtils.dateOnly(
+                                      DateTime.now(),
+                                    );
+
+                                    final selectedDate = await showDatePicker(
+                                      context: context,
+                                      initialDate: today,
+                                      firstDate: today,
+                                      lastDate: DateTime(today.year + 5),
+                                    );
+
+                                    if (!context.mounted ||
+                                        selectedDate == null)
+                                      return;
+
+                                    controller.setEstimatedDeliveryAt =
+                                        selectedDate;
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(14),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 44,
+                                          height: 44,
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFE6ECF8),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            Icons.date_range_outlined,
+                                            color: colors.primary,
+                                          ),
+                                        ),
+                                        SizedBox(width: 12),
+
+                                        Expanded(
+                                          child: Text(
+                                            dateFromController ??
+                                                l10n.orderSelectDeliveryDate,
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: .w700,
+                                            ),
+                                          ),
+                                        ),
+                                        Icon(Icons.chevron_right),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: 15),
+
                       Container(
                         height: 44,
                         child: Align(
@@ -818,6 +922,14 @@ class _OrderDetailsPage extends StatelessWidget {
                                 ),
                               ),
                               onPressed: () async {
+                                if (controller.isDelivered) {
+                                  await showErrorDialog(
+                                    context,
+                                    message: l10n.orderCannotEditDelivered,
+                                  );
+                                  return;
+                                }
+
                                 if (!controller.verifyEntities()) {
                                   await showDialog<void>(
                                     context: context,
@@ -874,6 +986,8 @@ class _OrderDetailsPage extends StatelessWidget {
                                         l10n.orderSaveFailed,
                                       OrderFailure.orderNotFound =>
                                         l10n.orderNotFound,
+                                      OrderFailure.cannotEditDeliveredOrder =>
+                                        l10n.orderCannotEditDelivered,
                                       null => l10n.orderSaveFailed,
                                     };
 
@@ -905,6 +1019,42 @@ class _OrderDetailsPage extends StatelessWidget {
                                 icon: const Icon(Icons.delete_outline),
                                 label: Text(l10n.orderDelete),
                                 onPressed: () async {
+                                  final confirm = await showDialog<bool>(
+                                    context: context,
+                                    builder: (dialogContext) {
+                                      return AlertDialog(
+                                        title: Text(
+                                          l10n.orderDeleteConfirmationTitle,
+                                        ),
+                                        content: Text(
+                                          l10n.orderDeleteConfirmationMessage,
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pop(
+                                                dialogContext,
+                                                false,
+                                              );
+                                            },
+                                            child: Text(l10n.commonCancel),
+                                          ),
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pop(
+                                                dialogContext,
+                                                true,
+                                              );
+                                            },
+                                            child: Text(l10n.commonDelete),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+
+                                  if (confirm != true) return;
+
                                   final success = await controller
                                       .deleteOrder();
 

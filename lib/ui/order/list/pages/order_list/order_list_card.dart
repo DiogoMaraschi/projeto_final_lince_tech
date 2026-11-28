@@ -4,10 +4,7 @@ import '../../../../../core/formatters/display_formatters.dart';
 import '../../../../../entities/order/order_summary.dart';
 import '../../../../../l10n/app_localizations.dart';
 
-enum _OrderCardAction {
-  markAsDelivered,
-  generatePdf,
-}
+enum _OrderCardAction { markAsDelivered, generatePdf }
 
 class OrderListCard extends StatelessWidget {
   const OrderListCard({
@@ -28,6 +25,31 @@ class OrderListCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final isDelivered = orderSummary.deliveredAt != null;
+
+    final deliveryDate = isDelivered
+        ? orderSummary.deliveredAt
+        : orderSummary.estimatedDeliveredAt;
+
+    final deliveryDateLabel = isDelivered
+        ? l10n.orderDeliveredOn
+        : l10n.orderEstimatedOn;
+
+    final formattedDeliveryDate =
+    DisplayFormatters.formatDateToString(deliveryDate);
+
+    final productsCountText = orderSummary.productsCount == 1
+        ? l10n.orderProductsCountSingular(
+      orderSummary.productsCount.toString(),
+    )
+        : l10n.orderProductsCountPlural(
+      orderSummary.productsCount.toString(),
+    );
+
+    final orderInfo = [
+      productsCountText,
+      if (formattedDeliveryDate.isNotEmpty)
+        '$deliveryDateLabel $formattedDeliveryDate',
+    ].join(' - ');
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -70,14 +92,13 @@ class OrderListCard extends StatelessWidget {
                     style: const TextStyle(fontSize: 14),
                   ),
                   const SizedBox(height: 7),
-                  Text(
-                    '${orderSummary.productsCount == 1 ? l10n.orderProductsCountSingular(orderSummary.productsCount.toString()) : l10n.orderProductsCountPlural(orderSummary.productsCount.toString())} · ${DisplayFormatters.formatDate(orderSummary.createdAt)}',
+                  Text(orderInfo,
                     style: const TextStyle(fontSize: 12),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     '${orderSummary.paymentItem.paymentType.translate(context)}'
-                        '${orderSummary.paymentItem.installments > 1 ? ' · ${orderSummary.paymentItem.installments}x' : ''}',
+                    '${orderSummary.paymentItem.installments > 1 ? ' · ${orderSummary.paymentItem.installments}x' : ''}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -112,7 +133,9 @@ class OrderListCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 5),
                           Text(
-                            isDelivered ? l10n.orderDelivered : l10n.orderPending,
+                            isDelivered
+                                ? l10n.orderDelivered
+                                : l10n.orderPending,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

@@ -166,7 +166,7 @@ class OrderPdfGenerator {
                     ),
                     pw.Text(
                       l10n.orderPdfIssuedAt(
-                        DisplayFormatters.formatDate(order.createdAt),
+                        DisplayFormatters.formatDateToString(order.createdAt),
                       ),
                       style: pw.TextStyle(
                         color: PdfColors.white,

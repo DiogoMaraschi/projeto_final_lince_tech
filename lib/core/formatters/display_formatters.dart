@@ -33,13 +33,19 @@ class DisplayFormatters {
     ).format(value);
   }
 
-  static String formatDate(String? value) {
+  static String formatDateToString(String? value) {
     if (value == null || value.isEmpty) return '';
 
     final date = DateTime.tryParse(value);
     if (date == null) return value;
 
-    return DateFormat('dd/MM/yyyy HH:mm').format(date);
+    return DateFormat('dd/MM/yyyy').format(date);
+  }
+
+  static String formatDateToDate(DateTime? value) {
+    if (value == null) return '';
+
+    return DateFormat('dd/MM/yyyy').format(value);
   }
 
   static String formatPhone(String? value) {

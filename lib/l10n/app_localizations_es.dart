@@ -259,6 +259,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'El cliente se ocultará de la lista, pero sus datos se conservarán.';
 
   @override
+  String get orderDeleteConfirmationTitle => '¿Eliminar pedido?';
+
+  @override
+  String get orderDeleteConfirmationMessage =>
+      'El pedido se ocultará de la lista, pero sus datos se conservarán.';
+
+  @override
   String get navCustomers => 'Clientes';
 
   @override
@@ -465,6 +472,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderDelivery => 'Entrega';
 
   @override
+  String get orderDeliveryDate => 'Fecha de entrega';
+
+  @override
+  String get orderEstimatedDeliveryDate => 'Fecha estimada de entrega';
+
+  @override
+  String get orderDeliveredOn => 'Entregado el';
+
+  @override
+  String get orderEstimatedOn => 'Previsto para';
+
+  @override
+  String get orderSelectDeliveryDate => 'Selecciona una fecha';
+
+  @override
   String get orderPaymentFee => 'Recargo por pago';
 
   @override
@@ -549,6 +571,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderAlreadyDelivered => 'Este pedido ya se marcó como entregado.';
+
+  @override
+  String get orderCannotEditDelivered =>
+      'Este pedido ya fue entregado y no se puede editar.';
 
   @override
   String get orderEdit => 'Editar pedido';

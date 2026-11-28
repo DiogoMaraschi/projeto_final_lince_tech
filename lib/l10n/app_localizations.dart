@@ -586,6 +586,18 @@ abstract class AppLocalizations {
   /// **'O cliente não será exibido na lista, mas seus dados serão mantidos.'**
   String get customerDeleteConfirmationMessage;
 
+  /// No description provided for @orderDeleteConfirmationTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir pedido?'**
+  String get orderDeleteConfirmationTitle;
+
+  /// No description provided for @orderDeleteConfirmationMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'O pedido não será exibido na lista, mas seus dados serão mantidos.'**
+  String get orderDeleteConfirmationMessage;
+
   /// No description provided for @navCustomers.
   ///
   /// In pt, this message translates to:
@@ -982,6 +994,36 @@ abstract class AppLocalizations {
   /// **'Entrega'**
   String get orderDelivery;
 
+  /// No description provided for @orderDeliveryDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de entrega'**
+  String get orderDeliveryDate;
+
+  /// No description provided for @orderEstimatedDeliveryDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Previsão de entrega'**
+  String get orderEstimatedDeliveryDate;
+
+  /// No description provided for @orderDeliveredOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entregue em'**
+  String get orderDeliveredOn;
+
+  /// No description provided for @orderEstimatedOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Previsão'**
+  String get orderEstimatedOn;
+
+  /// No description provided for @orderSelectDeliveryDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione uma data'**
+  String get orderSelectDeliveryDate;
+
   /// No description provided for @orderPaymentFee.
   ///
   /// In pt, this message translates to:
@@ -1137,6 +1179,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Este pedido já foi marcado como entregue.'**
   String get orderAlreadyDelivered;
+
+  /// No description provided for @orderCannotEditDelivered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este pedido já foi entregue e não pode ser editado.'**
+  String get orderCannotEditDelivered;
 
   /// No description provided for @orderEdit.
   ///

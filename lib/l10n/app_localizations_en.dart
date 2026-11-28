@@ -256,6 +256,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer will be hidden from the list, but their data will be kept.';
 
   @override
+  String get orderDeleteConfirmationTitle => 'Delete order?';
+
+  @override
+  String get orderDeleteConfirmationMessage =>
+      'The order will be hidden from the list, but its data will be kept.';
+
+  @override
   String get navCustomers => 'Customers';
 
   @override
@@ -458,6 +465,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderDelivery => 'Delivery';
 
   @override
+  String get orderDeliveryDate => 'Delivery date';
+
+  @override
+  String get orderEstimatedDeliveryDate => 'Estimated delivery date';
+
+  @override
+  String get orderDeliveredOn => 'Delivered on';
+
+  @override
+  String get orderEstimatedOn => 'Estimated';
+
+  @override
+  String get orderSelectDeliveryDate => 'Select a date';
+
+  @override
   String get orderPaymentFee => 'Payment fee';
 
   @override
@@ -542,6 +564,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderAlreadyDelivered =>
       'This order has already been marked as delivered.';
+
+  @override
+  String get orderCannotEditDelivered =>
+      'This order has already been delivered and cannot be edited.';
 
   @override
   String get orderEdit => 'Edit order';
