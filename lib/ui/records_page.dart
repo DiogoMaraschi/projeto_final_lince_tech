@@ -6,29 +6,30 @@ import 'customer/pages/customer_list.dart';
 import 'product/pages/product_list.dart';
 
 class RecordsPage extends StatelessWidget {
-  const RecordsPage({super.key});
+  const RecordsPage({super.key, required this.tabController});
+
+  final TabController tabController;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.navRecords),
-          bottom: TabBar(
-            isScrollable: true,
-            tabs: [
-              Tab(text: l10n.productListTitle),
-              Tab(text: l10n.customerListTitle),
-              Tab(text: l10n.carrierListTitle),
-            ],
-          ),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.navRecords),
+        bottom: TabBar(
+          controller: tabController,
+          isScrollable: true,
+          tabs: [
+            Tab(text: l10n.productListTitle),
+            Tab(text: l10n.customerListTitle),
+            Tab(text: l10n.carrierListTitle),
+          ],
         ),
-        body: const TabBarView(
-          children: [ProductListPage(), CustomerListPage(), CarrierListPage()],
-        ),
+      ),
+      body: TabBarView(
+        controller: tabController,
+        children: const [ProductListPage(), CustomerListPage(), CarrierListPage()],
       ),
     );
   }
