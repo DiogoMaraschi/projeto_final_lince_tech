@@ -53,7 +53,7 @@ class _DashboardView extends StatelessWidget {
               children: [
                 SizedBox(
                   width: double.infinity,
-                  height: 68,
+                  height: 60,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
                       shape: RoundedRectangleBorder(
@@ -114,17 +114,19 @@ class _DashboardView extends StatelessWidget {
                     ),
                   ],
                   options: CarouselOptions(
+                    enableInfiniteScroll: true,
                     autoPlay: true,
+                    pauseAutoPlayInFiniteScroll: false,
+                    padEnds: true,
+                    viewportFraction: 0.53,
+                    disableCenter: true,
                     autoPlayAnimationDuration: const Duration(
                       milliseconds: 800,
                     ),
-                    height: 150,
-                    viewportFraction: 0.53,
+                    height: 160,
                     autoPlayCurve: Curves.easeInOutBack,
-                    padEnds: false,
                     aspectRatio: 1,
                     autoPlayInterval: const Duration(milliseconds: 2200),
-                    disableCenter: true,
                   ),
                 ),
 
