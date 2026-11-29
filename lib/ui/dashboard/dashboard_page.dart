@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 
 import '../../core/formatters/display_formatters.dart';
 import '../../l10n/app_localizations.dart';
-import '../../main.dart';
 import 'dashboard_controller.dart';
 import 'widgets/carousel_item.dart';
 import 'widgets/dashboard_card_item.dart';
