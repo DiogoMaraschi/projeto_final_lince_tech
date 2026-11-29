@@ -99,15 +99,14 @@ class _OrderListPage extends StatelessWidget {
                       if (saved) {
                         await controller.getAllOrderSummary();
                       } else {
-                        final message =
-                        switch (controller.deliveryError) {
+                        final message = switch (controller.deliveryError) {
                           null => l10n.orderDeliverySaveFailed,
                           OrderDeliveryFailure.saveFailed =>
-                          l10n.orderDeliverySaveFailed,
+                            l10n.orderDeliverySaveFailed,
                           OrderDeliveryFailure.orderNotFound =>
-                          l10n.orderDeliveryOrderNotFound,
+                            l10n.orderDeliveryOrderNotFound,
                           OrderDeliveryFailure.alreadyDelivered =>
-                          l10n.orderAlreadyDelivered,
+                            l10n.orderAlreadyDelivered,
                         };
 
                         await showErrorDialog(context, message: message);
@@ -123,8 +122,11 @@ class _OrderListPage extends StatelessWidget {
                           extentRatio: 0.72,
                           children: [
                             SlidableAction(
-                              onPressed: (_) async{
-                                await showErrorDialog(context, message: 'Ainda não implementado');
+                              onPressed: (_) async {
+                                await showErrorDialog(
+                                  context,
+                                  message: 'Ainda não implementado',
+                                );
                               },
                               backgroundColor: Colors.green,
                               foregroundColor: Colors.white,

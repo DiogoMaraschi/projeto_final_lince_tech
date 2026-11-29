@@ -12,13 +12,11 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  int timeToAnimation = 2000;
-  int animationDuration = 2000;
-  double imageOpacity = 0;
+  int animationDuration = 2200;
 
   @override
   void initState() {
-    waitAndShow();
+    waitAndNextScreen();
     super.initState();
   }
 
@@ -27,40 +25,15 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: AppTheme.backgroundSplashScreen,
       body: Center(
-        child: Stack(
-          children: [
-            AnimatedOpacity(
-              opacity: imageOpacity,
-              curve: Curves.easeIn,
-              duration: Duration(milliseconds: timeToAnimation),
-              child: Padding(
-                padding: const EdgeInsets.only(top: 16),
-                child: Image.asset(
-                  'assets/images/splash_launcher.png',
-                  width: 250,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: Lottie.asset(
-                'assets/animations/splash_animation.json',
-                width: 250,
-              ),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Lottie.asset(
+            'assets/animations/splash_animation.json',
+            width: 250,
+          ),
         ),
       ),
     );
-  }
-
-  waitAndShow() {
-    Future.delayed(Duration(milliseconds: timeToAnimation)).then((value) {
-      setState(() {
-        imageOpacity = 1;
-      });
-      waitAndNextScreen();
-    });
   }
 
   waitAndNextScreen() {
