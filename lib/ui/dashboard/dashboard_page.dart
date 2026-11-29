@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import 'dashboard_controller.dart';
 import 'widgets/carousel_item.dart';
 import 'widgets/dashboard_card_item.dart';
+import 'widgets/top_products_chart.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({
@@ -46,9 +48,10 @@ class _DashboardView extends StatelessWidget {
       builder: (context, controller, child) {
         return Scaffold(
           appBar: AppBar(title: Text(l10n.dashboardTitle)),
-          body: Padding(
+          body: SingleChildScrollView(
             padding: const EdgeInsets.all(8),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
                   width: double.infinity,
@@ -187,6 +190,23 @@ class _DashboardView extends StatelessWidget {
                             ],
                           );
                   },
+                ),
+
+                SizedBox(height: 20),
+
+                Container(
+                  height: 44,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Produtos mais Vendidos',
+                      style: TextStyle(fontSize: 18, fontWeight: .w700),
+                    ),
+                  ),
+                ),
+
+                TopProductsChart(
+                  products: controller.dashboardSummary!.topSellingProducts,
                 ),
               ],
             ),
