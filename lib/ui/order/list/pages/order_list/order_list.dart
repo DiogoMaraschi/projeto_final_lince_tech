@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../l10n/app_localizations.dart';
@@ -60,71 +61,121 @@ class _OrderListPage extends StatelessWidget {
                   child: Text(AppLocalizations.of(context)!.orderListEmpty),
                 )
               : ListView.builder(
-                  padding: const EdgeInsetsGeometry.all(16),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
                   itemCount: controller.orderSummary.length,
                   itemBuilder: (context, index) {
                     final orderSummary = controller.orderSummary[index];
-                    return OrderListCard(
-                      orderSummary: orderSummary,
+                    final isDelivered = orderSummary.deliveredAt != null;
 
-                      onGeneratePdf: () async {
-                        final primaryColorArgb = Theme.of(
-                          context,
-                        ).colorScheme.primary.toARGB32();
+                    Future<void> generatePdf() async {
+                      final primaryColorArgb = Theme.of(
+                        context,
+                      ).colorScheme.primary.toARGB32();
 
-                        final bytes = await controller.generatePdf(
-                          orderSummary.id,
-                          primaryColorArgb,
-                          context,
-                        );
+                      final bytes = await controller.generatePdf(
+                        orderSummary.id,
+                        primaryColorArgb,
+                        context,
+                      );
 
-                        if (!context.mounted) return;
+                      if (!context.mounted) return;
 
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                OrderPdfPreview(pdfBytes: bytes),
-                          ),
-                        );
-                      },
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              print('id na lista ${orderSummary.id}');
-                              return OrderDetailsPage(orderId: orderSummary.id);
-                            },
-                          ),
-                        );
-                        if (!context.mounted) return;
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              OrderPdfPreview(pdfBytes: bytes),
+                        ),
+                      );
+                    }
 
+                    Future<void> makeAsDelivered() async {
+                      final saved = await controller.makeOrderDelivered(
+                        orderSummary.id,
+                      );
+
+                      if (!context.mounted) return;
+
+                      if (saved) {
                         await controller.getAllOrderSummary();
-                      },
-                      onMarkAsDelivered: () async {
-                        final saved = await controller.makeOrderDelivered(
-                          orderSummary.id,
-                        );
+                      } else {
+                        final message =
+                        switch (controller.deliveryError) {
+                          null => l10n.orderDeliverySaveFailed,
+                          OrderDeliveryFailure.saveFailed =>
+                          l10n.orderDeliverySaveFailed,
+                          OrderDeliveryFailure.orderNotFound =>
+                          l10n.orderDeliveryOrderNotFound,
+                          OrderDeliveryFailure.alreadyDelivered =>
+                          l10n.orderAlreadyDelivered,
+                        };
 
-                        if (!context.mounted) return;
+                        await showErrorDialog(context, message: message);
+                      }
+                    }
 
-                        if (saved) {
-                          await controller.getAllOrderSummary();
-                        } else {
-                          final message = switch (controller.deliveryError) {
-                            null => l10n.orderDeliverySaveFailed,
-                            OrderDeliveryFailure.saveFailed =>
-                              l10n.orderDeliverySaveFailed,
-                            OrderDeliveryFailure.orderNotFound =>
-                              l10n.orderDeliveryOrderNotFound,
-                            OrderDeliveryFailure.alreadyDelivered =>
-                              l10n.orderAlreadyDelivered,
-                          };
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Slidable(
+                        key: ValueKey(orderSummary.id),
+                        endActionPane: ActionPane(
+                          motion: const DrawerMotion(),
+                          extentRatio: 0.72,
+                          children: [
+                            SlidableAction(
+                              onPressed: (_) async{
+                                await showErrorDialog(context, message: 'Ainda não implementado');
+                              },
+                              backgroundColor: Colors.green,
+                              foregroundColor: Colors.white,
+                              icon: Icons.chat,
+                              label: 'WhatsApp',
+                            ),
+                            if (!isDelivered)
+                              SlidableAction(
+                                onPressed: (_) {
+                                  makeAsDelivered();
+                                },
+                                backgroundColor: Colors.lightGreen,
+                                foregroundColor: Colors.white,
+                                icon: Icons.local_shipping,
+                                label: 'Entregue',
+                              ),
+                            SlidableAction(
+                              onPressed: (_) {
+                                generatePdf();
+                              },
+                              backgroundColor: Colors.blue,
+                              foregroundColor: Colors.white,
+                              icon: Icons.picture_as_pdf,
+                              label: 'PDF',
+                              borderRadius: BorderRadius.only(
+                                bottomRight: Radius.circular(12),
+                                topRight: Radius.circular(12),
+                              ),
+                            ),
+                          ],
+                        ),
+                        child: OrderListCard(
+                          orderSummary: orderSummary,
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  print('id na lista ${orderSummary.id}');
+                                  return OrderDetailsPage(
+                                    orderId: orderSummary.id,
+                                  );
+                                },
+                              ),
+                            );
+                            if (!context.mounted) return;
 
-                          await showErrorDialog(context, message: message);
-                        }
-                      },
+                            await controller.getAllOrderSummary();
+                          },
+                        ),
+                      ),
                     );
                   },
                 ),
