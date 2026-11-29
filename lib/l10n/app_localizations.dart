@@ -148,6 +148,18 @@ abstract class AppLocalizations {
   /// **'Faturamento estimado'**
   String get dashboardEstimatedRevenue;
 
+  /// No description provided for @dashboardTopSellingProducts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produtos mais vendidos'**
+  String get dashboardTopSellingProducts;
+
+  /// No description provided for @dashboardLoadFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar o resumo do painel.'**
+  String get dashboardLoadFailed;
+
   /// No description provided for @commonSave.
   ///
   /// In pt, this message translates to:

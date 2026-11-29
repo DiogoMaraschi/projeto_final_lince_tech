@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/formatters/display_formatters.dart';
 import '../../l10n/app_localizations.dart';
+import '../../modules/dashboard/dashboard_failure.dart';
 import 'dashboard_controller.dart';
 import 'widgets/carousel_item.dart';
 import 'widgets/dashboard_card_item.dart';
@@ -146,66 +147,80 @@ class _DashboardView extends StatelessWidget {
 
                 Consumer<DashboardController>(
                   builder: (context, controller, child) {
-                    final ordersRemaing =
-                        controller
-                            .dashboardSummary
-                            ?.ordersToDeliveryThisMonth ??
-                        0;
-                    final ordersDelivered =
-                        controller.dashboardSummary?.ordersDeliveredThisMonth ??
-                        0;
-                    final estimatedRevenue =
-                        controller.dashboardSummary?.estimatedRevenue ?? 0;
+                    final summary = controller.dashboardSummary;
 
-                    return controller.isLoading
-                        ? Center(child: CircularProgressIndicator())
-                        : Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: DashboardCardItem(
-                                  title: ordersDelivered.toString(),
-                                  subtitle: l10n.dashboardDeliveredOrders,
-                                ),
+                    if (summary == null) {
+                      if (controller.isLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
+                      final errorMessage = switch (controller.error) {
+                        DashboardFailure.loadFailed => l10n.dashboardLoadFailed,
+                        null => l10n.dashboardLoadFailed,
+                      };
+
+                      return Column(
+                        children: [
+                          Text(errorMessage),
+                          TextButton(
+                            onPressed: () {
+                              controller.getAllSummaries();
+                            },
+                            child: Text(l10n.tryAgain),
+                          ),
+                        ],
+                      );
+                    }
+
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: DashboardCardItem(
+                                title: summary.ordersDeliveredThisMonth
+                                    .toString(),
+                                subtitle: l10n.dashboardDeliveredOrders,
                               ),
-                              SizedBox(width: 8),
-                              Expanded(
-                                flex: 1,
-                                child: DashboardCardItem(
-                                  title: ordersRemaing.toString(),
-                                  subtitle: l10n.dashboardPendingOrders,
-                                ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: DashboardCardItem(
+                                title: summary.ordersToDeliveryThisMonth
+                                    .toString(),
+                                subtitle: l10n.dashboardPendingOrders,
                               ),
-                              SizedBox(width: 8),
-                              Expanded(
-                                flex: 2,
-                                child: DashboardCardItem(
-                                  title: DisplayFormatters.formatMoney(
-                                    estimatedRevenue,
-                                  ),
-                                  subtitle: l10n.dashboardEstimatedRevenue,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              flex: 2,
+                              child: DashboardCardItem(
+                                title: DisplayFormatters.formatMoney(
+                                  summary.estimatedRevenue,
                                 ),
+                                subtitle: l10n.dashboardEstimatedRevenue,
                               ),
-                            ],
-                          );
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        SizedBox(
+                          height: 44,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              l10n.dashboardTopSellingProducts,
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        TopProductsChart(products: summary.topSellingProducts),
+                      ],
+                    );
                   },
-                ),
-
-                SizedBox(height: 20),
-
-                Container(
-                  height: 44,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Produtos mais Vendidos',
-                      style: TextStyle(fontSize: 18, fontWeight: .w700),
-                    ),
-                  ),
-                ),
-
-                TopProductsChart(
-                  products: controller.dashboardSummary!.topSellingProducts,
                 ),
               ],
             ),

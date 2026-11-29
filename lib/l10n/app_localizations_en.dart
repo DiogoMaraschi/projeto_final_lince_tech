@@ -33,6 +33,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardEstimatedRevenue => 'Estimated revenue';
 
   @override
+  String get dashboardTopSellingProducts => 'Best-selling products';
+
+  @override
+  String get dashboardLoadFailed => 'Could not load the dashboard summary.';
+
+  @override
   String get commonSave => 'Save';
 
   @override

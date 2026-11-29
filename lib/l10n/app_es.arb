@@ -7,6 +7,8 @@
   "dashboardDeliveredOrders": "Entregados",
   "dashboardPendingOrders": "Pendientes",
   "dashboardEstimatedRevenue": "Ingresos estimados",
+  "dashboardTopSellingProducts": "Productos más vendidos",
+  "dashboardLoadFailed": "No se pudo cargar el resumen del panel.",
   "commonSave": "Guardar",
   "commonCancel": "Cancelar",
   "commonDelete": "Eliminar",

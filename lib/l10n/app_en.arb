@@ -7,6 +7,8 @@
   "dashboardDeliveredOrders": "Delivered",
   "dashboardPendingOrders": "Pending",
   "dashboardEstimatedRevenue": "Estimated revenue",
+  "dashboardTopSellingProducts": "Best-selling products",
+  "dashboardLoadFailed": "Could not load the dashboard summary.",
   "commonSave": "Save",
   "commonCancel": "Cancel",
   "commonDelete": "Delete",

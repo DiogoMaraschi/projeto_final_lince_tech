@@ -33,6 +33,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dashboardEstimatedRevenue => 'Faturamento estimado';
 
   @override
+  String get dashboardTopSellingProducts => 'Produtos mais vendidos';
+
+  @override
+  String get dashboardLoadFailed =>
+      'Não foi possível carregar o resumo do painel.';
+
+  @override
   String get commonSave => 'Salvar';
 
   @override

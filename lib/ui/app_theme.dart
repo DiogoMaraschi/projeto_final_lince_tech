@@ -13,6 +13,10 @@ class AppTheme {
   static const Color backgroundDark = Color(0xFF121318);
   static const Color containerDark = Color(0xFF25262D);
 
+
+  static const Color backgroundSplashScreen = Colors.black;
+
+
   static final lightColorScheme =
       ColorScheme.fromSeed(
         seedColor: primaryColor,

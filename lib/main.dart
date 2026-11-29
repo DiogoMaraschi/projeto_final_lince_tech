@@ -5,6 +5,7 @@ import 'core/dependencies/injection.dart';
 import 'ui/app_theme.dart';
 import 'ui/profile/controllers/profile_controller.dart';
 import 'ui/navigation_page.dart';
+import 'ui/splash_screen.dart';
 
 late final Injection injection;
 
@@ -47,7 +48,7 @@ class MyApp extends StatelessWidget {
 
       themeMode: settings.isDark ? ThemeMode.dark : ThemeMode.light,
 
-      home: NavigationPage(),
+      home: SplashScreen(),
     );
   }
 }

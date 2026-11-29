@@ -33,6 +33,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dashboardEstimatedRevenue => 'Ingresos estimados';
 
   @override
+  String get dashboardTopSellingProducts => 'Productos más vendidos';
+
+  @override
+  String get dashboardLoadFailed => 'No se pudo cargar el resumen del panel.';
+
+  @override
   String get commonSave => 'Guardar';
 
   @override
