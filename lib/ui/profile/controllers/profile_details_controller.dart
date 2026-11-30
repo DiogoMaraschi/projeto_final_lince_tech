@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../../core/utils/digits_only.dart';
 import '../../../entities/profile.dart';
@@ -16,6 +15,7 @@ import '../../../modules/profile/usecases/get_profile_usecase.dart';
 import '../../../modules/profile/usecases/update_profile_usecase.dart';
 import '../../formatters/input_formatters.dart';
 
+/// Manages the shop profile form, image selection, and map location.
 class ProfileDetailsController with ChangeNotifier {
   Profile? _profileReceived;
   final GetAddressByZipcodeUsecase _getAddressByZipcodeUsecase;
@@ -27,6 +27,7 @@ class ProfileDetailsController with ChangeNotifier {
   final UpdateProfileUsecase _updateProfileUsecase;
   final GetProfileUsecase _getProfileUsecase;
 
+  /// Creates a controller with the operations used by the profile form.
   ProfileDetailsController({
     required this._getCnpjUsecase,
     required this._getAddressByZipcodeUsecase,
@@ -45,18 +46,30 @@ class ProfileDetailsController with ChangeNotifier {
     numberController.addListener(_onAddressChanged);
   }
 
+  /// Controls the shop name field.
   final nameController = TextEditingController();
+  /// Controls the legal name field.
   final legalNameController = TextEditingController();
+  /// Controls the CNPJ field.
   final cnpjController = TextEditingController();
+  /// Controls the email field.
   final emailController = TextEditingController();
+  /// Controls the phone field.
   final phoneController = TextEditingController();
 
+  /// Controls the postal code field.
   final zipcodeController = TextEditingController();
+  /// Controls the city field.
   final cityController = TextEditingController();
+  /// Controls the state field.
   final stateController = TextEditingController();
+  /// Controls the street field.
   final streetController = TextEditingController();
+  /// Controls the street number field.
   final numberController = TextEditingController();
+  /// Controls the neighborhood field.
   final neighborhoodController = TextEditingController();
+  /// Controls the extra address details field.
   final complementController = TextEditingController();
 
   GoogleMapController? _mapController;
@@ -64,24 +77,32 @@ class ProfileDetailsController with ChangeNotifier {
   String? _imagePath;
   bool _isLoading = false;
   LatLng? _location;
+  /// The map position shown before an address is selected.
   LatLng defaultPosition = LatLng(-23.5505, -46.6333);
   Timer? _addressDebounce;
   String? _lastSearchedAddress;
 
+  /// The latest failure while working with the profile.
   ProfileFailure? error;
 
+  /// Whether this form is editing an existing profile.
   bool get isEditing => _profileReceived != null;
 
+  /// Whether a lookup or profile load is currently running.
   bool get isLoading => _isLoading;
 
+  /// The local path of the selected shop image.
   String? get imagePath => _imagePath;
 
+  /// The shop location shown on the map.
   LatLng? get location => _location;
 
+  /// Stores the Google Maps controller.
   void setController(GoogleMapController controller) {
     _mapController = controller;
   }
 
+  /// Fills address fields using the postal code lookup.
   Future<void> searchZipcode() async {
     _isLoading = true;
     notifyListeners();
@@ -103,6 +124,7 @@ class ProfileDetailsController with ChangeNotifier {
     }
   }
 
+  /// Fills company fields using the CNPJ lookup.
   Future<void> searchCnpj() async {
     _isLoading = true;
     notifyListeners();
@@ -123,6 +145,7 @@ class ProfileDetailsController with ChangeNotifier {
     }
   }
 
+  /// Takes a photo and selects it for the shop profile.
   Future<void> captureImage() async {
     final path = await _captureImageUsecase();
 
@@ -132,6 +155,7 @@ class ProfileDetailsController with ChangeNotifier {
     }
   }
 
+  /// Selects an image from the gallery for the shop profile.
   Future<void> pickImageFromGalery() async {
     final path = await _pickImageFromGaleryUsecase();
 
@@ -141,11 +165,13 @@ class ProfileDetailsController with ChangeNotifier {
     }
   }
 
+  /// Removes the currently selected shop image.
   void deleteSelectedImage() {
     _imagePath = null;
     notifyListeners();
   }
 
+  /// Updates the map location using the current address fields.
   Future<void> getLocationByAddress() async {
     final street = streetController.text;
     final city = cityController.text;
@@ -166,6 +192,7 @@ class ProfileDetailsController with ChangeNotifier {
     }
   }
 
+  /// Moves the map camera to the selected location.
   void changeCameraPosition() {
     _mapController!.animateCamera(
       CameraUpdate.newCameraPosition(
@@ -199,6 +226,7 @@ class ProfileDetailsController with ChangeNotifier {
     });
   }
 
+  /// Creates or updates the profile and reports whether it succeeded.
   Future<bool> saveProfile() async {
     final location = _location;
     if (location == null) {
@@ -220,7 +248,7 @@ class ProfileDetailsController with ChangeNotifier {
         number: numberController.text,
         neighborhood: neighborhoodController.text,
         complement: complementController.text,
-        latitude: location!.latitude,
+        latitude: location.latitude,
         longitude: location.longitude,
         imagePath: _imagePath,
       );
@@ -248,6 +276,7 @@ class ProfileDetailsController with ChangeNotifier {
     }
   }
 
+  /// Loads the saved profile into the form fields.
   Future<void> getProfile() async {
     error = null;
     _isLoading = true;
@@ -284,9 +313,11 @@ class ProfileDetailsController with ChangeNotifier {
   void _fillFields(Profile profile) {
     nameController.text = profile.name;
     legalNameController.text = profile.legalName ?? '';
-    cnpjController.text = profile.cnpj;
+    cnpjController.text = InputFormatters.cnpj().maskText(profile.cnpj);
     _imagePath = profile.imagePath;
-    zipcodeController.text = profile.zipCode;
+    zipcodeController.text = InputFormatters.zipcode().maskText(
+      profile.zipCode,
+    );
     stateController.text = profile.state;
     cityController.text = profile.city;
     streetController.text = profile.street;

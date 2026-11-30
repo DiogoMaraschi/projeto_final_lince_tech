@@ -2,9 +2,12 @@ import '../../../entities/order/order.dart';
 import '../../../entities/order/order_item.dart';
 import '../../../entities/order/payment_type.dart';
 
+/// Adds database fields and conversions to [Order].
 class OrderModel extends Order {
+  /// The date the order was removed, if removed.
   final String? deletedAt;
 
+  /// Creates an order model.
   OrderModel({
     super.id,
     required super.customerId,
@@ -20,6 +23,7 @@ class OrderModel extends Order {
     this.deletedAt,
   });
 
+  /// Creates an order model from an order row and its items.
   factory OrderModel.fromMap({
     required Map<String, dynamic> orderMap,
     required List<OrderItem> items,
@@ -46,6 +50,7 @@ class OrderModel extends Order {
     );
   }
 
+  /// Creates an order model from an [Order].
   factory OrderModel.fromEntity(Order order) {
     return OrderModel(
       id: order.id,
@@ -62,6 +67,7 @@ class OrderModel extends Order {
     );
   }
 
+  /// Converts this order model to values for the database.
   Map<String, dynamic> toMap() {
     return {
       'id': id,

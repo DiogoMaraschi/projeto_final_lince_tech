@@ -8,6 +8,7 @@ import '../../../../modules/carrier/usecases/delete_carrier_usecase.dart';
 import '../../../../modules/carrier/usecases/update_carrier_usecase.dart';
 import '../../../../modules/cnpj/usecases/get_cnpj_usecase.dart';
 
+/// Manages the carrier form and its saved data.
 class CarrierController with ChangeNotifier {
   final Carrier? _carrierReceived;
   final GetCnpjUsecase _getCnpjUsecase;
@@ -15,6 +16,7 @@ class CarrierController with ChangeNotifier {
   final UpdateCarrierUsecase _updateCarrierUsecase;
   final DeleteCarrierUsecase _deleteCarrierUsecase;
 
+  /// Creates a controller with the operations used by the carrier form.
   CarrierController({
     required this._getCnpjUsecase,
     required this._createCarrierUsecase,
@@ -27,20 +29,30 @@ class CarrierController with ChangeNotifier {
     }
   }
 
+  /// Controls the carrier name field.
   final nameController = TextEditingController();
+  /// Controls the legal name field.
   final legalNameController = TextEditingController();
+  /// Controls the CNPJ field.
   final cnpjController = TextEditingController();
+  /// Controls the email field.
   final emailController = TextEditingController();
+  /// Controls the phone field.
   final phoneController = TextEditingController();
+  /// Controls the cost per kilometer field.
   final costPerKmController = TextEditingController();
+  /// Controls the minimum delivery price field.
   final minimumPriceController = TextEditingController();
 
   bool _isLoading = false;
 
+  /// Whether a lookup is currently running.
   bool get isLoading => _isLoading;
 
+  /// Whether this form is editing an existing carrier.
   bool get isEditing => _carrierReceived != null;
 
+  /// The latest failure while saving the carrier.
   CarrierFailure? error;
 
   @override
@@ -56,6 +68,7 @@ class CarrierController with ChangeNotifier {
     super.dispose();
   }
 
+  /// Fills company fields using the CNPJ lookup.
   Future<void> searchCnpj() async {
     _isLoading = true;
     notifyListeners();
@@ -78,6 +91,7 @@ class CarrierController with ChangeNotifier {
     }
   }
 
+  /// Creates or updates the carrier and reports whether it succeeded.
   Future<bool> saveCarrier() async {
     final carrierEdited = Carrier(
       id: _carrierReceived?.id,
@@ -127,6 +141,7 @@ class CarrierController with ChangeNotifier {
     minimumPriceController.text = carrier.minimumPrice.toString();
   }
 
+  /// Removes the current carrier and reports whether it succeeded.
   Future<bool> delete() async {
     if (_carrierReceived?.id == null) {
       return false;

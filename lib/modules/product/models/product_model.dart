@@ -1,8 +1,11 @@
 import '../../../entities/product.dart';
 
+/// Adds database fields and conversions to [Product].
 class ProductModel extends Product {
+  /// The date the product was removed, if removed.
   final String? deletedAt;
 
+  /// Creates a product model.
   ProductModel({
     super.id,
     required super.name,
@@ -14,6 +17,7 @@ class ProductModel extends Product {
     this.deletedAt,
   });
 
+  /// Creates a product model from a database row.
   factory ProductModel.fromMap(Map<String, dynamic> map) {
     return ProductModel(
       id: map['id'] as int?,
@@ -27,6 +31,7 @@ class ProductModel extends Product {
     );
   }
 
+  /// Converts this product model to values for the database.
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -40,6 +45,7 @@ class ProductModel extends Product {
     };
   }
 
+  /// Creates a database model from a [Product].
   factory ProductModel.fromEntity(Product product) {
     return ProductModel(
       id: product.id,

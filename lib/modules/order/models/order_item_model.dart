@@ -1,7 +1,9 @@
 import '../../../entities/order/order_item.dart';
 import '../../product/models/product_model.dart';
 
+/// Adds database conversions to [OrderItem].
 class OrderItemModel extends OrderItem {
+  /// Creates an order item model.
   OrderItemModel({
     super.id,
     super.order_id,
@@ -11,6 +13,7 @@ class OrderItemModel extends OrderItem {
     super.discountPercent = 0,
   });
 
+  /// Creates an order item from a database row.
   factory OrderItemModel.fromMap(Map<String, dynamic> map) {
     return OrderItemModel(
       id: map['id'] as int?, // TODO usar alias
@@ -31,6 +34,7 @@ class OrderItemModel extends OrderItem {
     );
   }
 
+  /// Converts this order item to values for the database.
   Map<String, dynamic> toMap(int orderId) {
     return {
       'order_id': orderId,
@@ -42,6 +46,7 @@ class OrderItemModel extends OrderItem {
     };
   }
 
+  /// Creates a database model from an [OrderItem].
   factory OrderItemModel.fromEntity(OrderItem orderItem) {
     return OrderItemModel(
       id: orderItem.id,

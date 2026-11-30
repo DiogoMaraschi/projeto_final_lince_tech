@@ -14,6 +14,7 @@ import '../../../modules/customer/usecases/create_customer_usecase.dart';
 import '../../../modules/customer/usecases/delete_customer_usecase.dart';
 import '../../../modules/customer/usecases/update_customer_usecase.dart';
 
+/// Manages the customer form, address lookup, and map location.
 class CustomerController with ChangeNotifier {
   final Customer? _customerReceived;
   final GetAddressByZipcodeUsecase _getAddressByZipcodeUsecase;
@@ -23,6 +24,7 @@ class CustomerController with ChangeNotifier {
   final DeleteCustomerUsecase _deleteCustomerUsecase;
   final GetLocationByAddressUsecase _getLocationByAddressUsecase;
 
+  /// Creates a controller with the operations used by the customer form.
   CustomerController({
     required this._getAddressByZipcodeUsecase,
     required this._getCnpjUsecase,
@@ -41,18 +43,30 @@ class CustomerController with ChangeNotifier {
     numberController.addListener(_onAddressChanged);
   }
 
+  /// Controls the customer name field.
   final nameController = TextEditingController();
+  /// Controls the legal name field.
   final legalNameController = TextEditingController();
+  /// Controls the CNPJ field.
   final cnpjController = TextEditingController();
+  /// Controls the email field.
   final emailController = TextEditingController();
+  /// Controls the phone field.
   final phoneController = TextEditingController();
 
+  /// Controls the postal code field.
   final zipcodeController = TextEditingController();
+  /// Controls the city field.
   final cityController = TextEditingController();
+  /// Controls the state field.
   final stateController = TextEditingController();
+  /// Controls the street field.
   final streetController = TextEditingController();
+  /// Controls the street number field.
   final numberController = TextEditingController();
+  /// Controls the neighborhood field.
   final neighborhoodController = TextEditingController();
+  /// Controls the extra address details field.
   final complementController = TextEditingController();
 
   bool _isLoading = false;
@@ -61,18 +75,24 @@ class CustomerController with ChangeNotifier {
   Timer? _addressDebounce;
   String? _lastSearchedAddress;
 
+  /// The latest failure while saving the customer.
   CustomerFailure? error;
 
+  /// The customer's location on the map.
   LatLng? get location => _location;
 
+  /// The selected customer business type.
   EstablishmentType? get establishmentType => _establishmentType;
 
+  /// Changes the selected customer business type.
   void setEstablishmentType(EstablishmentType? value) {
     _establishmentType = value;
   }
 
+  /// Whether a lookup is currently running.
   bool get isLoading => _isLoading;
 
+  /// Whether this form is editing an existing customer.
   bool get isEditing => _customerReceived != null;
 
   @override
@@ -91,6 +111,7 @@ class CustomerController with ChangeNotifier {
     super.dispose();
   }
 
+  /// Fills address fields using the postal code lookup.
   Future<void> searchZipcode() async {
     _isLoading = true;
     notifyListeners();
@@ -112,6 +133,7 @@ class CustomerController with ChangeNotifier {
     }
   }
 
+  /// Fills company fields using the CNPJ lookup.
   Future<void> searchCnpj() async {
     _isLoading = true;
     notifyListeners();
@@ -134,6 +156,7 @@ class CustomerController with ChangeNotifier {
     }
   }
 
+  /// Creates or updates the customer and reports whether it succeeded.
   Future<bool> saveCustomer() async {
     final location = _location;
     if (location == null) {
@@ -203,6 +226,7 @@ class CustomerController with ChangeNotifier {
     _location = LatLng(customer.latitude, customer.longitude);
   }
 
+  /// Removes the current customer and reports whether it succeeded.
   Future<bool> delete() async {
     final id = _customerReceived?.id;
     if (id == null) return false;
@@ -215,6 +239,7 @@ class CustomerController with ChangeNotifier {
     }
   }
 
+  /// Updates the map location using the current address fields.
   Future<void> getLocationByAddress() async {
     final street = streetController.text;
     final city = cityController.text;

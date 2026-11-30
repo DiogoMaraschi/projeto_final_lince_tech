@@ -1,6 +1,8 @@
 import '../../../entities/address.dart';
 
+/// Creates an [Address] from data returned by an address service.
 class AddressModel extends Address {
+  /// Creates an address model.
   const AddressModel({
     required super.zipCode,
     required super.street,
@@ -10,6 +12,7 @@ class AddressModel extends Address {
     required super.state,
   });
 
+  /// Reads address details from a ViaCEP response.
   factory AddressModel.fromViaCepApiMap(Map<String, dynamic> map) =>
       AddressModel(
         zipCode: map['cep'] as String,
@@ -20,6 +23,7 @@ class AddressModel extends Address {
         state: map['uf'] as String,
       );
 
+  /// Reads address details from a Brasil API response.
   factory AddressModel.fromBrasilApiMap(Map<String, dynamic> map) =>
       AddressModel(
         zipCode: map['cep'] as String,

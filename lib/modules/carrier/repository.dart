@@ -2,29 +2,41 @@ import 'package:dartz/dartz.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../core/database/database_helper.dart';
-import './models/carrier_model.dart';
 import '../../entities/carrier.dart';
+import './models/carrier_model.dart';
 import 'carrier_failure.dart';
 
+/// Defines how carrier data is saved and loaded.
 abstract class CarrierRepository {
+  /// Saves a carrier or restores a removed one.
   Future<Either<CarrierFailure, int>> createOrReactivate(Carrier carrier);
 
+  /// Loads all active carriers.
   Future<Either<CarrierListFailure, List<Carrier>>> getAllCarriers();
 
+  /// Saves changes to a carrier.
   Future<Either<CarrierFailure, int>> update(Carrier carrier);
 
+  /// Marks a carrier as removed.
   Future<int> softDelete(int id);
 
+  /// Finds a carrier by ID.
   Future<Carrier?> getById(int id);
 }
 
+/// Saves and loads carrier data from the local database.
 class CarrierRepositoryImpl implements CarrierRepository {
+  /// The local database used for carrier data.
   final DatabaseHelper databaseHelper;
 
+  /// Creates a carrier repository with its database.
   CarrierRepositoryImpl({required this.databaseHelper});
 
+  /// The database table used for carriers.
   static const String tableName = 'carriers';
 
+  /// Saves a carrier or restores a matching removed carrier.
+  @override
   Future<Either<CarrierFailure, int>> createOrReactivate(
     Carrier carrier,
   ) async {
@@ -166,9 +178,11 @@ class CarrierRepositoryImpl implements CarrierRepository {
   }
 }
 
+/// Stores a message for a result.
 sealed class Result {
+  /// The message for this result.
   final String message;
 
-  //TODO estudar sobre
+  /// Creates a result with its message.
   const Result({required this.message});
 }

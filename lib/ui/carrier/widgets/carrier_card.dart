@@ -4,7 +4,6 @@ import '../../../core/formatters/display_formatters.dart';
 import '../../../entities/carrier.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../app_theme.dart';
-import '../../formatters/input_formatters.dart';
 
 class CarrierCard extends StatelessWidget {
   const CarrierCard({super.key, required this.carrier, required this._onTap});
@@ -17,72 +16,98 @@ class CarrierCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Card(
-      child: SizedBox(
-        height: 130,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Text(
                     carrier.name,
-                    style: TextStyle(fontSize: 20, fontWeight: .w500),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 20, fontWeight: .w500),
                   ),
+                  const SizedBox(height: 3),
                   Text(
                     'CNPJ: ${DisplayFormatters.formatCnpj(carrier.cnpj)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
+                  const SizedBox(height: 10),
                   Row(
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.carrierCostPerKm,
+                      Expanded(
+                        child: _CarrierPrice(
+                          label: l10n.carrierCostPerKm,
+                          value: DisplayFormatters.formatMoney(
+                            carrier.costPerKm,
                           ),
-                          Text(
-                            DisplayFormatters.formatMoney(carrier.costPerKm),
-                            style: TextStyle(
-                              color: AppTheme.primaryColor,
-                              fontWeight: .w600,
-                              fontSize: 18,
-                            ),
-                          ),
-                        ],
+                          valueColor: AppTheme.primaryColor,
+                        ),
                       ),
-                      SizedBox(width: 60),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.carrierMinimumPrice,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _CarrierPrice(
+                          label: l10n.carrierMinimumPrice,
+                          value: DisplayFormatters.formatMoney(
+                            carrier.minimumPrice,
                           ),
-                          Text(
-                            DisplayFormatters.formatMoney(carrier.minimumPrice),
-                            style: TextStyle(fontWeight: .w400, fontSize: 18),
-                          ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
-              //ARROW
-              IconButton(
-                onPressed: _onTap,
-                icon: const Icon(
-                  Icons.chevron_right,
-                  size: 28,
-                  color: Color(0xFFA1A1AA),
-                ),
+            ),
+            const SizedBox(width: 4),
+            IconButton(
+              onPressed: _onTap,
+              icon: const Icon(
+                Icons.chevron_right,
+                size: 28,
+                color: Color(0xFFA1A1AA),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _CarrierPrice extends StatelessWidget {
+  const _CarrierPrice({
+    required this.label,
+    required this.value,
+    this.valueColor,
+  });
+
+  final String label;
+  final String value;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: valueColor ?? Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.w600,
+            fontSize: 16,
+          ),
+        ),
+      ],
     );
   }
 }

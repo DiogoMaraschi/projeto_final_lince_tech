@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../../entities/order/payment_type.dart';
 import '../../../details/order_details_controller.dart';
-import '../../../../formatters/input_formatters.dart';
 
 Future<void> showPaymentTypeModal(BuildContext context) async {
   final colors = Theme.of(context).colorScheme;

@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'core/dependencies/injection.dart';
 import 'ui/app_theme.dart';
 import 'ui/profile/controllers/profile_controller.dart';
-import 'ui/navigation_page.dart';
 import 'ui/splash_screen.dart';
 
 late final Injection injection;

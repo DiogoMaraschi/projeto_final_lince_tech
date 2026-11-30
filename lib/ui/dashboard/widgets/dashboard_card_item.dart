@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
 class DashboardCardItem extends StatelessWidget {
-  DashboardCardItem({super.key, required this.title, required this.subtitle});
+  const DashboardCardItem({
+    super.key,
+    required this.title,
+    required this.subtitle,
+  });
 
-  String title;
-  String subtitle;
+  final String title;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {

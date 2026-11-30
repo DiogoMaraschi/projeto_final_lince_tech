@@ -6,19 +6,27 @@ import '../../entities/profile.dart';
 import 'profile_failure.dart';
 import 'profile_model.dart';
 
+/// Defines how the shop profile is saved and loaded.
 abstract class ProfileRepository {
+  /// Saves a new profile.
   Future<Either<ProfileFailure, int>> insert(Profile profile);
 
+  /// Saves changes to the profile.
   Future<Either<ProfileFailure, int>> update(Profile profile);
 
+  /// Loads the shop profile.
   Future<Either<ProfileFailure, Profile>> getProfile();
 }
 
+/// Saves and loads the shop profile from the local database.
 class ProfileRepositoryImpl implements ProfileRepository {
+  /// The local database used for the profile.
   final DatabaseHelper databaseHelper;
 
+  /// Creates a profile repository with its database.
   ProfileRepositoryImpl({required this.databaseHelper});
 
+  /// The database table used for the profile.
   static const String tableName = 'profile';
 
   @override

@@ -501,7 +501,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderDeliveredOn => 'Delivered on';
 
   @override
-  String get orderEstimatedOn => 'Estimated';
+  String get orderEstimatedOn => 'Expected delivery';
 
   @override
   String get orderSelectDeliveryDate => 'Select a date';
@@ -645,7 +645,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navOrders => 'Orders';
 
   @override
-  String get navRecords => 'Records';
+  String get navRecords => 'Catalogs';
 
   @override
   String get navStore => 'My store';
@@ -687,10 +687,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailInvalid => 'Invalid email address';
 
   @override
-  String get cepRequired => 'ZIP code is required';
+  String get cepRequired => 'Postal code is required';
 
   @override
-  String get cepInvalid => 'Invalid ZIP code';
+  String get cepInvalid => 'Invalid postal code';
 
   @override
   String get moneyMustBePositive => 'Enter an amount greater than zero';

@@ -1,7 +1,9 @@
 import '../../../entities/order/order_summary.dart';
 import '../../../entities/order/payment_type.dart';
 
+/// Reads an order summary from a database result.
 class OrderSummaryModel extends OrderSummary {
+  /// Creates an order summary model.
   OrderSummaryModel({
     required super.id,
     required super.customerName,
@@ -13,6 +15,7 @@ class OrderSummaryModel extends OrderSummary {
     super.estimatedDeliveredAt,
   });
 
+  /// Creates an order summary from a database row.
   factory OrderSummaryModel.fromMap(Map<String, dynamic> map) {
     return OrderSummaryModel(
       id: map['order_id'] as int,

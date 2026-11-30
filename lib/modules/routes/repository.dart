@@ -4,7 +4,9 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import '../../entities/route_result.dart';
 import 'datasources/routes_datasource.dart';
 
+/// Defines how driving routes are loaded.
 abstract class RoutesRepository {
+  /// Loads a route between two map locations.
   Future<RouteResult> getDrivingRoute(
     double originLatitude,
     double originLongitude,
@@ -13,9 +15,12 @@ abstract class RoutesRepository {
   );
 }
 
+/// Converts route service data into map points used by the app.
 class RoutesRepositoryImpl implements RoutesRepository {
+  /// The service used to load route data.
   final RoutesDatasource routesDatasource;
 
+  /// Creates a route repository with its data source.
   RoutesRepositoryImpl({required this.routesDatasource});
 
   @override

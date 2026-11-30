@@ -508,7 +508,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderDeliveredOn => 'Entregado el';
 
   @override
-  String get orderEstimatedOn => 'Previsto para';
+  String get orderEstimatedOn => 'Entrega prevista';
 
   @override
   String get orderSelectDeliveryDate => 'Selecciona una fecha';
@@ -652,7 +652,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navOrders => 'Pedidos';
 
   @override
-  String get navRecords => 'Registros';
+  String get navRecords => 'Catálogos';
 
   @override
   String get navStore => 'Mi tienda';

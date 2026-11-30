@@ -5,11 +5,15 @@ import '../../../entities/profile.dart';
 import '../order_failure.dart';
 import '../repository.dart';
 
+/// Creates an order after checking its required data.
 class CreateOrderUsecase {
+  /// The order data store used by this use case.
   final OrderRepository repository;
 
+  /// Creates this use case with its data store.
   CreateOrderUsecase({required this.repository});
 
+  /// Checks the profile and order before saving.
   Future<Either<OrderFailure, int>> call({
     required Order order,
     required Profile? profile,

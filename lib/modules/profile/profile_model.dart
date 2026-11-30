@@ -1,6 +1,8 @@
 import '../../entities/profile.dart';
 
+/// Adds database conversions to [Profile].
 class ProfileModel extends Profile {
+  /// Creates a profile model.
   ProfileModel({
     super.id,
     required super.name,
@@ -18,6 +20,7 @@ class ProfileModel extends Profile {
     super.imagePath,
   });
 
+  /// Converts this profile model to values for the database.
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -37,6 +40,7 @@ class ProfileModel extends Profile {
     };
   }
 
+  /// Creates a profile model from a database row.
   factory ProfileModel.fromMap(Map<String, dynamic> map) {
     return ProfileModel(
       id: map['id'] as int?,
@@ -56,6 +60,7 @@ class ProfileModel extends Profile {
     );
   }
 
+  /// Creates a database model from a [Profile].
   factory ProfileModel.fromEntity(Profile profile) {
     return ProfileModel(
       id: profile.id,

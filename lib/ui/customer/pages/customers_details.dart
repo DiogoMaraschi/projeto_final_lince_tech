@@ -44,7 +44,7 @@ class CustomerDetailsPage extends StatelessWidget {
 }
 
 class _CostumerDetailsPage extends StatelessWidget {
-  _CostumerDetailsPage({super.key});
+  _CostumerDetailsPage();
 
   final _formKey = GlobalKey<FormState>();
   final _zipcodeFieldKey = GlobalKey<FormFieldState>();

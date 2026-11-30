@@ -11,14 +11,15 @@ import '../../../entities/order/payment_type.dart';
 import '../../../entities/profile.dart';
 import '../../../l10n/app_localizations.dart';
 
+/// Builds a PDF receipt from an order and shop profile.
 class OrderPdfGenerator {
+  /// Creates the PDF receipt and returns its bytes.
   Future<Uint8List> generate(
     BuildContext context,
     OrderEditData orderData,
     Profile profile,
     int primaryColorArgb,
   ) async {
-    // Capture as traduções antes dos awaits.
     final l10n = AppLocalizations.of(context)!;
 
     final primaryColor = PdfColor.fromInt(primaryColorArgb);

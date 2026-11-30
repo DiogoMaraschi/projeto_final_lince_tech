@@ -5,67 +5,77 @@ import '../../../entities/customer/costumer.dart';
 import '../../../l10n/app_localizations.dart';
 
 class CustomerCard extends StatelessWidget {
-  CustomerCard({super.key, required this.customer, required this.onTap});
+  const CustomerCard({super.key, required this.customer, required this.onTap});
 
-  Customer customer;
-  VoidCallback onTap;
+  final Customer customer;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    final colors = Theme.of(context).colorScheme;
+
     return Card(
-      child: SizedBox(
-        height: 100,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 8, 4, 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(15, 12, 8, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     customer.name,
-                    style: TextStyle(fontSize: 20, fontWeight: .w500),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 20, fontWeight: .w500),
                   ),
-                  SizedBox(height: 9),
-                  Text('CNPJ: ${DisplayFormatters.formatCnpj(customer.cnpj)}'),
+                  const SizedBox(height: 5),
+                  Text(
+                    'CNPJ: ${DisplayFormatters.formatCnpj(customer.cnpj)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   Text(
                     l10n.commonContact(
                       DisplayFormatters.formatPhone(customer.phoneNumber),
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  IconButton(
-                    onPressed: onTap,
-                    icon: const Icon(Icons.chevron_right),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  onPressed: onTap,
+                  icon: const Icon(Icons.chevron_right),
+                ),
+                Container(
+                  constraints: const BoxConstraints(maxWidth: 105),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: colors.secondaryContainer,
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white),
-                      color: Colors.purple.shade50,
-                    ),
-                    padding: EdgeInsets.only(
-                      left: 7,
-                      right: 7,
-                      top: 2,
-                      bottom: 2,
-                    ),
-                    child: Text(
-                      customer.establishmentType.translate(context),
-                      style: TextStyle(color: Colors.deepPurpleAccent),
-                    ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2,
                   ),
-                ],
-              ),
-            ],
-          ),
+                  child: Text(
+                    customer.establishmentType.translate(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: colors.onSecondaryContainer),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

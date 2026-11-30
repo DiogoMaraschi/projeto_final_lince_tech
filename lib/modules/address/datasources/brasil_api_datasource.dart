@@ -1,9 +1,12 @@
 import 'dart:convert';
 
-import '../models/address_model.dart';
 import 'package:http/http.dart' as http;
 
+import '../models/address_model.dart';
+
+/// Loads address data from Brasil API.
 class BrasilApiDatasource {
+  /// Loads an address using its postal code.
   Future<AddressModel> getByZipcode(String zipcode) async {
     final url = Uri.parse('https://brasilapi.com.br/api/cep/v1/$zipcode');
 

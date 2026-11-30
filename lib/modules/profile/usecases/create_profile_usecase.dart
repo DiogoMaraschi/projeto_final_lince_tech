@@ -4,11 +4,15 @@ import '../../../entities/profile.dart';
 import '../profile_failure.dart';
 import '../repository.dart';
 
+/// Creates the shop profile after checking its map coordinates.
 class CreateProfileUsecase {
+  /// The profile data store used by this use case.
   final ProfileRepository repository;
 
+  /// Creates this use case with its data store.
   CreateProfileUsecase({required this.repository});
 
+  /// Checks the coordinates, then saves the profile.
   Future<Either<ProfileFailure, int>> call(Profile profile) async {
     if (!_isValidCoordinates(profile)) {
       return const Left(ProfileFailure.profileCoordinatesMissing);

@@ -2,27 +2,37 @@ import 'package:dartz/dartz.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../core/database/database_helper.dart';
-import './models/product_model.dart';
 import '../../entities/product.dart';
+import './models/product_model.dart';
 import 'product_failure.dart';
 
+/// Defines how product data is saved and loaded.
 abstract class ProductRepository {
+  /// Saves a product or restores a removed one.
   Future<Either<ProductFailure, int>> createOrReactivate(Product product);
 
+  /// Loads all active products.
   Future<Either<ProductListFailure, List<Product>>> getAllProducts();
 
+  /// Saves changes to a product.
   Future<Either<ProductFailure, int>> update(Product product);
 
+  /// Marks a product as removed.
   Future<int> softDelete(int id);
 }
 
+/// Saves and loads product data from the local database.
 class ProductRepositoryImpl implements ProductRepository {
+  /// The local database used for product data.
   final DatabaseHelper databaseHelper;
 
+  /// Creates a product repository with its database.
   ProductRepositoryImpl({required this.databaseHelper});
 
+  /// The database table used for products.
   static const String tableName = 'products';
 
+  /// Saves a product or restores a matching removed product.
   @override
   Future<Either<ProductFailure, int>> createOrReactivate(
     Product product,

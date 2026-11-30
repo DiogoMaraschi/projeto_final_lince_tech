@@ -1,9 +1,12 @@
 import '../../../entities/customer/costumer.dart';
 import '../../../entities/customer/establishment_type.dart';
 
+/// Adds database fields and conversions to [Customer].
 class CustomerModel extends Customer {
+  /// The date the customer was removed, if removed.
   final String? deletedAt;
 
+  /// Creates a customer model.
   CustomerModel({
     super.id,
     required super.name,
@@ -22,10 +25,12 @@ class CustomerModel extends Customer {
     this.deletedAt,
   });
 
+  /// Creates a customer model from a database row.
   factory CustomerModel.fromMap(Map<String, dynamic> map) {
     return CustomerModel.fromDatabaseMap(map);
   }
 
+  /// Creates a customer model from a database row.
   factory CustomerModel.fromDatabaseMap(Map<String, dynamic> map) {
     return CustomerModel(
       id: map['id'] as int?,
@@ -48,6 +53,7 @@ class CustomerModel extends Customer {
     );
   }
 
+  /// Converts this customer model to values for the database.
   Map<String, dynamic> toMap() {
     return {
       if (id != null) 'id': id,
@@ -68,6 +74,7 @@ class CustomerModel extends Customer {
     };
   }
 
+  /// Creates a database model from a [Customer].
   factory CustomerModel.fromEntity(Customer customer) {
     return CustomerModel(
       id: customer.id,

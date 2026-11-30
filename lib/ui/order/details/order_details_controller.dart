@@ -1,14 +1,11 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 
-import 'package:dartz/dartz.dart' hide Order;
 import 'package:flutter/cupertino.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../entities/carrier.dart';
 import '../../../entities/customer/costumer.dart';
 import '../../../entities/order/order.dart';
-import '../../../entities/order/order_edit_data.dart';
 import '../../../entities/order/order_item.dart';
 import '../../../entities/order/payment_type.dart';
 import '../../../entities/product.dart';
@@ -20,7 +17,6 @@ import '../../../modules/order/order_failure.dart';
 import '../../../modules/order/usecases/calculate_payment_total_usecase.dart';
 import '../../../modules/order/usecases/create_order_usecase.dart';
 import '../../../modules/order/usecases/delete_order_usecase.dart';
-import '../../../modules/order/usecases/generate_order_pdf_usecase.dart';
 import '../../../modules/order/usecases/get_installments_usecase.dart';
 import '../../../modules/order/usecases/get_order_for_editing_usecase.dart';
 import '../../../modules/order/usecases/update_order_usecase.dart';
@@ -28,19 +24,31 @@ import '../../../modules/profile/profile_failure.dart';
 import '../../../modules/profile/usecases/get_profile_usecase.dart';
 import '../../../modules/routes/usecases/get_driving_route_usecase.dart';
 
+/// Manages the order form, prices, route, and delivery details.
 class OrderDetailsController with ChangeNotifier {
   final int? _orderId;
+  /// Loads a selected customer.
   final GetCustomerByIdUsecase getCustomerByIdUsecase;
+  /// Loads a selected carrier.
   final GetCarrierByIdUsecase getCarrierByIdUsecase;
+  /// Calculates the driving route to the customer.
   final GetDrivingRouteUsecase getDrivingRouteUsecase;
+  /// Loads the shop profile.
   final GetProfileUsecase getProfileUsecase;
+  /// Calculates the payment total.
   final CalculatePaymentTotalUsecase calculatePaymentTotalUsecase;
+  /// Finds the allowed installment count.
   final GetInstallmentsUsecase getInstallmentsUsecase;
+  /// Saves a new order.
   final CreateOrderUsecase createOrderUsecase;
+  /// Loads an order and its details for editing.
   final GetOrderForEditingUsecase getOrderForEditingUsecase;
+  /// Saves changes to an existing order.
   final UpdateOrderUsecase updateOrderUsecase;
+  /// Removes an order.
   final DeleteOrderUsecase deleteOrderUsecase;
 
+  /// Creates a controller with the operations used by the order form.
   OrderDetailsController({
     required this.getCustomerByIdUsecase,
     required this.getCarrierByIdUsecase,
@@ -60,7 +68,9 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Controls the internal notes field.
   final generalNotesController = TextEditingController();
+  /// Controls the payment notes field.
   final paymentNotesController = TextEditingController();
 
   Profile? _profile;
@@ -70,52 +80,69 @@ class OrderDetailsController with ChangeNotifier {
   double? _deliveryValue;
   PaymentItem? _selectedPaymentItem;
   String? _createdAt;
+  /// The latest failure while working with the order.
   OrderFailure? orderError;
+  /// The latest failure while loading the shop profile.
   ProfileFailure? profileError;
 
   DateTime? _estimatedDeliveryAt;
   DateTime? _deliveredAt;
 
+  /// The selected expected delivery date.
   DateTime? get estimatedDeliveryAt => _estimatedDeliveryAt;
 
+  /// The date when the order was delivered, if delivered.
   DateTime? get deliveredAt => _deliveredAt;
 
+  /// Whether the order was already delivered.
   bool get isDelivered => _deliveredAt != null;
 
+  /// Changes the expected delivery date.
   set setEstimatedDeliveryAt(DateTime? value) {
     _estimatedDeliveryAt = value;
     notifyListeners();
   }
 
+  /// Changes the delivery date.
   set setDeliveredAt(DateTime? value) {
     _deliveredAt = value;
     notifyListeners();
   }
 
+  /// The calculated delivery price.
   double? get deliveryValue => _deliveryValue;
 
   GoogleMapController? _mapController;
 
+  /// The customer selected for this order.
   Customer? get selectedCustomer => _selectedCustomer;
 
+  /// The carrier selected for this order.
   Carrier? get selectedCarrier => _selectedCarrier;
 
+  /// The shop profile used to calculate the route.
   Profile? get profile => _profile;
 
   RouteResult? _routeResult;
 
+  /// The products selected for this order.
   List<OrderItem> get selectedProducts => List.unmodifiable(_selectedProducts);
 
+  /// The route distance in meters, if available.
   int? get deliveryDistance => _routeResult?.distanceMeters;
 
+  /// The selected payment details.
   PaymentItem? get selectedPaymentItem => _selectedPaymentItem;
 
+  /// The total price of products before discounts.
   double get productsSubtotal =>
       _selectedProducts.fold(0.0, (sum, item) => sum + item.subtotal);
 
+  /// The total discount applied to products.
   double get totalDiscount =>
       _selectedProducts.fold(0.0, (sum, item) => sum + item.discountAmount);
 
+  /// The total price of products after discounts.
   double get productsTotal =>
       _selectedProducts.fold(0.0, (sum, item) => sum + item.total);
 
@@ -123,19 +150,24 @@ class OrderDetailsController with ChangeNotifier {
 
   bool _isLoading = false;
 
+  /// Whether the order data is currently loading.
   bool get isLoading => _isLoading;
 
+  /// Whether this form is editing an existing order.
   bool get isEditing => _orderId != null;
 
+  /// Returns the maximum installments allowed for a payment type.
   int maxInstallmentsFor(PaymentType type) =>
       getInstallmentsUsecase(type, _orderBaseTotal);
 
+  /// Returns the total for a payment type and installment count.
   double paymentTotalFor(PaymentType type, int installments) =>
       calculatePaymentTotalUsecase(
         PaymentItem(paymentType: type, installments: installments),
         _orderBaseTotal,
       );
 
+  /// The payment fee added to the order total.
   double get additionalFee {
     final paymentItem = _selectedPaymentItem;
     if (paymentItem == null) return 0;
@@ -144,8 +176,10 @@ class OrderDetailsController with ChangeNotifier {
         _orderBaseTotal;
   }
 
+  /// The final order total including delivery and payment fee.
   double get orderTotal => _orderBaseTotal + additionalFee;
 
+  /// The route points converted for the Google Maps widget.
   List<LatLng> get geoPoints {
     return _routeResult?.points
             .map((point) => LatLng(point.latitude, point.longitude))
@@ -153,6 +187,7 @@ class OrderDetailsController with ChangeNotifier {
         [];
   }
 
+  /// Stores the Google Maps controller and positions the map when possible.
   void setController(GoogleMapController controller) {
     _mapController = controller;
 
@@ -161,11 +196,13 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Changes the selected payment details.
   void selectPaymentItem(PaymentItem paymentItem) {
     _selectedPaymentItem = paymentItem;
     notifyListeners();
   }
 
+  /// Selects a customer and recalculates the route and delivery price.
   Future<void> selectCustomer(int id) async {
     _deliveryValue = null;
 
@@ -186,6 +223,7 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Selects a carrier and recalculates the delivery price.
   Future<void> selectCarrier(int id) async {
     _deliveryValue = null;
 
@@ -201,6 +239,7 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Replaces the selected products using their chosen quantities.
   void selectProducts({
     required List<Product> productsCompleteList,
     required Map<int, int> quantities,
@@ -220,6 +259,7 @@ class OrderDetailsController with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Adds one unit to a selected product.
   void incrementProduct(int productId) {
     _selectedProducts = selectedProducts.map((m) {
       if (m.product.id == productId) {
@@ -231,6 +271,7 @@ class OrderDetailsController with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes one unit from a selected product when possible.
   void decrementProduct(int productId) {
     _selectedProducts = selectedProducts.map((m) {
       if (m.product.id == productId && m.quantity > 1) {
@@ -242,11 +283,13 @@ class OrderDetailsController with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes a product from the order.
   void deleteProduct(int productId) {
     _selectedProducts.removeWhere((m) => m.product.id == productId);
     notifyListeners();
   }
 
+  /// Loads the route between the shop and selected customer.
   Future<void> getDrivingRoute() async {
     final profile = _profile;
     final customer = _selectedCustomer;
@@ -269,6 +312,7 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Loads the shop profile used by this order.
   Future<void> getProfile() async {
     try {
       final result = await getProfileUsecase();
@@ -290,6 +334,7 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Adjusts the map camera to show the shop and customer.
   Future<void> changeCameraPosition() async {
     final origin = _profile;
     final destination = _selectedCustomer;
@@ -312,6 +357,7 @@ class OrderDetailsController with ChangeNotifier {
     );
   }
 
+  /// Changes the discount percentage for one selected product.
   void setItemDiscount({required int productId, required double percent}) {
     final safePercent = percent.clamp(0.0, 100.0).toDouble();
 
@@ -324,6 +370,7 @@ class OrderDetailsController with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns the selected customer's address as display text.
   String getCustomerAddress() {
     final customer = _selectedCustomer;
     if (customer == null) return '';
@@ -340,6 +387,7 @@ class OrderDetailsController with ChangeNotifier {
     ''';
   }
 
+  /// Calculates the delivery price using distance and carrier rules.
   void setDeliveryValue() {
     final distanceMeters = _routeResult?.distanceMeters;
     final carrier = _selectedCarrier;
@@ -356,6 +404,7 @@ class OrderDetailsController with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Checks whether the required order selections were made.
   bool verifyEntities() {
     if (_selectedCustomer == null ||
         _selectedProducts.isEmpty ||
@@ -367,6 +416,7 @@ class OrderDetailsController with ChangeNotifier {
     return true;
   }
 
+  /// Creates or updates the order and reports whether it succeeded.
   Future<bool> saveOrder() async {
     final carrier = _selectedCarrier;
     final customer = _selectedCustomer;
@@ -489,6 +539,7 @@ class OrderDetailsController with ChangeNotifier {
     }
   }
 
+  /// Removes the current order and reports whether it succeeded.
   Future<bool> deleteOrder() async {
     if (_orderId == null) {
       return false;

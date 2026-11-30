@@ -13,26 +13,37 @@ import 'models/order_model.dart';
 import 'models/order_summary_model.dart';
 import 'order_failure.dart';
 
+/// Defines how order data is saved and loaded.
 abstract class OrderRepository {
+  /// Saves a new order.
   Future<Either<OrderFailure, int>> insert(Order order);
 
+  /// Loads the order summaries shown in the list.
   Future<Either<OrderSummaryFailure, List<OrderSummary>>>
   getAllOrderSummaries();
 
+  /// Loads an order and its related details for editing.
   Future<OrderEditData?> getOrderForEditing(int orderId);
 
+  /// Saves changes to an order.
   Future<Either<OrderFailure, int>> update(int orderId, Order order);
 
+  /// Marks an order as removed.
   Future<int> softDelete(int orderId);
 
+  /// Marks an order as delivered.
   Future<Either<OrderDeliveryFailure, int>> makeOrderDelivered(int id);
 }
 
+/// Saves and loads order data from the local database.
 class OrderRepositoryImpl implements OrderRepository {
+  /// The local database used for order data.
   final DatabaseHelper databaseHelper;
 
+  /// Creates an order repository with its database.
   OrderRepositoryImpl({required this.databaseHelper});
 
+  /// The database table used for orders.
   static const String tableName = 'orders';
 
   @override

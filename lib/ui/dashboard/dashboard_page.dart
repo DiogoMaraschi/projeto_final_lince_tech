@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../core/formatters/display_formatters.dart';
 import '../../l10n/app_localizations.dart';
 import '../../modules/dashboard/dashboard_failure.dart';
+import '../order/details/pages/order_details.dart';
 import 'dashboard_controller.dart';
 import 'widgets/carousel_item.dart';
 import 'widgets/dashboard_card_item.dart';
@@ -62,7 +63,12 @@ class _DashboardView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => OrderDetailsPage(),
+                      ),
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,

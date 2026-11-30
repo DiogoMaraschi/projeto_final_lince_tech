@@ -1,8 +1,11 @@
 import '../../../entities/carrier.dart';
 
+/// Adds database fields and conversions to [Carrier].
 class CarrierModel extends Carrier {
+  /// The date the carrier was removed, if removed.
   final String? deletedAt;
 
+  /// Creates a carrier model.
   CarrierModel({
     super.id,
     required super.name,
@@ -15,10 +18,12 @@ class CarrierModel extends Carrier {
     this.deletedAt,
   });
 
+  /// Creates a carrier model from a database row.
   factory CarrierModel.fromMap(Map<String, dynamic> map) {
     return CarrierModel.fromDatabaseMap(map);
   }
 
+  /// Creates a carrier model from a database row.
   factory CarrierModel.fromDatabaseMap(Map<String, dynamic> map) {
     return CarrierModel(
       id: map['id'] as int?,
@@ -33,6 +38,7 @@ class CarrierModel extends Carrier {
     );
   }
 
+  /// Converts this carrier model to values for the database.
   Map<String, dynamic> toMap() {
     return {
       if (id != null) 'id': id,
@@ -47,6 +53,7 @@ class CarrierModel extends Carrier {
     };
   }
 
+  /// Creates a database model from a [Carrier].
   factory CarrierModel.fromEntity(Carrier carrier) {
     return CarrierModel(
       id: carrier.id,

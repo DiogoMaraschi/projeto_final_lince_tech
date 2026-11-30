@@ -6,25 +6,37 @@ import '../../entities/customer/costumer.dart';
 import './models/customer_model.dart';
 import 'customer_failure.dart';
 
+/// Defines how customer data is saved and loaded.
 abstract class CustomerRepository {
+  /// Saves a customer or restores a removed one.
   Future<Either<CustomerFailure, int>> createOrReactivate(Customer customer);
 
+  /// Loads all active customers.
   Future<Either<CustomerListFailure, List<Customer>>> getAllCustomers();
 
+  /// Saves changes to a customer.
   Future<Either<CustomerFailure, int>> update(Customer customer);
 
+  /// Marks a customer as removed.
   Future<int> softDelete(int id);
 
+  /// Finds a customer by ID.
   Future<Customer?> getById(int id);
 }
 
+/// Saves and loads customer data from the local database.
 class CustomerRepositoryImpl implements CustomerRepository {
+  /// The local database used for customer data.
   final DatabaseHelper databaseHelper;
 
+  /// The database table used for customers.
   static const String tableName = 'customers';
 
+  /// Creates a customer repository with its database.
   CustomerRepositoryImpl({required this.databaseHelper});
 
+  /// Saves a customer or restores a matching removed customer.
+  @override
   Future<Either<CustomerFailure, int>> createOrReactivate(
     Customer customer,
   ) async {

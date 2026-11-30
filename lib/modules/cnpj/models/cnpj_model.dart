@@ -1,18 +1,32 @@
+/// Stores company details returned by a CNPJ lookup.
 class CnpjModel {
+  /// The company's CNPJ.
   final String cnpj;
+  /// The company's registered name.
   final String razaoSocial;
+  /// The company's public name.
   final String nomeFantasia;
+  /// The company's email, if available.
   final String? email;
+  /// The company's phone number, if available.
   final String? telefone;
 
+  /// The postal code, if available.
   final String? cep;
+  /// The state abbreviation, if available.
   final String? estado;
+  /// The city, if available.
   final String? cidade;
+  /// The street name, if available.
   final String? rua;
+  /// The street number, if available.
   final String? numero;
+  /// The neighborhood, if available.
   final String? bairro;
+  /// Extra address details, if available.
   final String? complemento;
 
+  /// Creates company details from the available information.
   CnpjModel({
     required this.cnpj,
     required this.razaoSocial,
@@ -28,6 +42,7 @@ class CnpjModel {
     this.complemento,
   });
 
+  /// Reads company details from an API response.
   factory CnpjModel.fromMap(Map<String, dynamic> map) {
     return CnpjModel(
       cnpj: map['cnpj'] as String,

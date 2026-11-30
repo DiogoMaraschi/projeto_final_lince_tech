@@ -4,9 +4,12 @@ import 'package:http/http.dart' as http;
 
 import '../routes_result_model.dart';
 
+/// Loads route data from Google Routes API.
 class RoutesDatasource {
+  /// The API key read when the app is built.
   static const apiKey = String.fromEnvironment('GOOGLE_ROUTES_API_KEY');
 
+  /// Loads a driving route between two map locations.
   Future<RoutesResultModel> getDrivingRoute({
     required double originLatitude,
     required double originLongitude,
@@ -52,8 +55,6 @@ class RoutesDatasource {
 
     final data = jsonDecode(response.body) as Map<String, dynamic>;
     final routes = data['routes'] as List<dynamic>?;
-
-    print(response.body);
 
     if (routes == null || routes.isEmpty) {
       throw Exception('Nenhuma rota encontrada');

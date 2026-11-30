@@ -6,13 +6,18 @@ import '../../entities/dashboard_summary.dart';
 import 'dashboard_failure.dart';
 import 'models/dashboard_summary_model.dart';
 
+/// Defines how dashboard data is loaded.
 abstract class DashboardRepository {
+  /// Loads the summary shown on the dashboard.
   Future<Either<DashboardFailure, DashboardSummary>> getAllDashboardSummary();
 }
 
+/// Loads dashboard data from the local database.
 class DashboardRepositoryImpl implements DashboardRepository {
+  /// The local database used for dashboard data.
   final DatabaseHelper _databaseHelper;
 
+  /// Creates a dashboard repository with its database.
   DashboardRepositoryImpl({required this._databaseHelper});
 
   @override
